@@ -1,0 +1,361 @@
+Order ID,Order Date,Ship Date,Customer ID,Customer Name,Segment,Region,State,City,Product ID,Product Name,Category,Sub-Category,Sales,Quantity,Discount,Profit
+ORD-2025001,2025-11-24,2025-11-25,CUST-002,Customer 2,Home Office,East,New York,New York,PRD-6633,Heavy Binder Set,Office Supplies,Binders,28.8,2,0.2,1.83
+ORD-2025002,2025-10-07,2025-10-08,CUST-038,Customer 38,Consumer,West,California,San Francisco,PRD-8625,Ergonomic Chair,Furniture,Chairs,698.0,2,0.0,164.89
+ORD-2025003,2025-10-15,2025-10-17,CUST-046,Customer 46,Consumer,South,Florida,Miami,PRD-3868,Desk Organizer,Office Supplies,Storage,108.8,4,0.15,13.49
+ORD-2025004,2025-03-23,2025-03-27,CUST-022,Customer 22,Corporate,East,Massachusetts,Boston,PRD-8625,Ergonomic Chair,Furniture,Chairs,349.0,1,0.0,72.38
+ORD-2025005,2025-06-26,2025-07-01,CUST-017,Customer 17,Corporate,South,North Carolina,Charlotte,PRD-9593,Wireless Mouse,Technology,Accessories,35.1,1,0.1,3.44
+ORD-2025006,2025-11-18,2025-11-23,CUST-024,Customer 24,Consumer,West,California,San Francisco,PRD-1134,Premium Paper Pack,Office Supplies,Paper,144.0,6,0.0,42.88
+ORD-2025007,2025-04-30,2025-05-01,CUST-025,Customer 25,Corporate,Central,Illinois,Chicago,PRD-5269,Standing Desk,Furniture,Tables,1564.65,3,0.05,231.86
+ORD-2025008,2025-12-26,2025-12-27,CUST-039,Customer 39,Home Office,East,New York,New York,PRD-1134,Premium Paper Pack,Office Supplies,Paper,86.4,4,0.1,12.28
+ORD-2025009,2025-12-19,2025-12-24,CUST-015,Customer 15,Consumer,West,California,San Francisco,PRD-6633,Heavy Binder Set,Office Supplies,Binders,17.1,1,0.05,3.29
+ORD-2025010,2025-04-19,2025-04-24,CUST-046,Customer 46,Consumer,South,Georgia,Atlanta,PRD-8625,Ergonomic Chair,Furniture,Chairs,1884.6,6,0.1,212.7
+ORD-2025011,2025-05-07,2025-05-12,CUST-035,Customer 35,Consumer,South,North Carolina,Charlotte,PRD-9345,Oak Shelf,Furniture,Bookcases,718.2,4,0.05,108.05
+ORD-2025012,2025-09-18,2025-09-22,CUST-006,Customer 6,Consumer,East,Pennsylvania,Philadelphia,PRD-7468,Smartphone Pro,Technology,Phones,1118.4,2,0.2,153.33
+ORD-2025013,2025-07-17,2025-07-21,CUST-039,Customer 39,Home Office,Central,Texas,Dallas,PRD-9345,Oak Shelf,Furniture,Bookcases,151.2,1,0.2,31.11
+ORD-2025014,2025-10-02,2025-10-05,CUST-050,Customer 50,Home Office,West,California,Los Angeles,PRD-6633,Heavy Binder Set,Office Supplies,Binders,72.0,4,0.0,16.15
+ORD-2025015,2025-05-15,2025-05-20,CUST-049,Customer 49,Consumer,West,Washington,Seattle,PRD-9593,Wireless Mouse,Technology,Accessories,93.6,3,0.2,14.67
+ORD-2025016,2025-03-20,2025-03-23,CUST-049,Customer 49,Corporate,West,Washington,Seattle,PRD-9593,Wireless Mouse,Technology,Accessories,105.3,3,0.1,8.9
+ORD-2025017,2025-06-07,2025-06-09,CUST-004,Customer 4,Home Office,West,California,San Francisco,PRD-9593,Wireless Mouse,Technology,Accessories,210.6,6,0.1,56.37
+ORD-2025018,2025-03-06,2025-03-08,CUST-043,Customer 43,Consumer,East,Massachusetts,Boston,PRD-9345,Oak Shelf,Furniture,Bookcases,803.25,5,0.15,126.37
+ORD-2025019,2025-10-04,2025-10-06,CUST-046,Customer 46,Consumer,Central,Texas,Austin,PRD-5269,Standing Desk,Furniture,Tables,2470.5,5,0.1,266.4
+ORD-2025020,2025-02-02,2025-02-05,CUST-002,Customer 2,Home Office,East,Pennsylvania,Philadelphia,PRD-3868,Desk Organizer,Office Supplies,Storage,64.0,2,0.0,8.73
+ORD-2025021,2025-01-31,2025-02-02,CUST-005,Customer 5,Consumer,West,Washington,Seattle,PRD-6243,Ultrabook 14,Technology,Laptops,2278.1,2,0.05,578.33
+ORD-2025022,2025-10-04,2025-10-06,CUST-047,Customer 47,Consumer,South,Florida,Miami,PRD-3868,Desk Organizer,Office Supplies,Storage,115.2,4,0.1,14.26
+ORD-2025023,2025-12-04,2025-12-08,CUST-023,Customer 23,Home Office,South,North Carolina,Charlotte,PRD-5269,Standing Desk,Furniture,Tables,439.2,1,0.2,83.58
+ORD-2025024,2025-02-20,2025-02-21,CUST-026,Customer 26,Consumer,West,California,San Francisco,PRD-6633,Heavy Binder Set,Office Supplies,Binders,36.0,2,0.0,8.76
+ORD-2025025,2025-08-05,2025-08-07,CUST-018,Customer 18,Home Office,West,California,Los Angeles,PRD-8625,Ergonomic Chair,Furniture,Chairs,1745.0,5,0.0,229.7
+ORD-2025026,2025-01-08,2025-01-09,CUST-049,Customer 49,Consumer,South,Georgia,Atlanta,PRD-7468,Smartphone Pro,Technology,Phones,2796.0,4,0.0,891.56
+ORD-2025027,2025-03-26,2025-03-30,CUST-001,Customer 1,Home Office,South,Georgia,Atlanta,PRD-5269,Standing Desk,Furniture,Tables,1756.8,4,0.2,457.09
+ORD-2025028,2025-12-05,2025-12-09,CUST-010,Customer 10,Home Office,East,New York,New York,PRD-6243,Ultrabook 14,Technology,Laptops,4796.0,5,0.2,789.92
+ORD-2025029,2025-06-10,2025-06-11,CUST-004,Customer 4,Consumer,East,New York,New York,PRD-6633,Heavy Binder Set,Office Supplies,Binders,90.0,5,0.0,28.42
+ORD-2025030,2025-11-01,2025-11-02,CUST-044,Customer 44,Home Office,West,Washington,Seattle,PRD-6243,Ultrabook 14,Technology,Laptops,2038.3,2,0.15,401.01
+ORD-2025031,2025-02-11,2025-02-15,CUST-043,Customer 43,Consumer,Central,Texas,Austin,PRD-3868,Desk Organizer,Office Supplies,Storage,51.2,2,0.2,10.48
+ORD-2025032,2025-05-16,2025-05-20,CUST-009,Customer 9,Home Office,Central,Texas,Austin,PRD-3868,Desk Organizer,Office Supplies,Storage,96.0,3,0.0,11.73
+ORD-2025033,2025-10-16,2025-10-17,CUST-005,Customer 5,Corporate,Central,Illinois,Chicago,PRD-1134,Premium Paper Pack,Office Supplies,Paper,72.0,3,0.0,23.2
+ORD-2025034,2025-05-26,2025-05-28,CUST-029,Customer 29,Home Office,Central,Texas,Dallas,PRD-3868,Desk Organizer,Office Supplies,Storage,163.2,6,0.15,10.09
+ORD-2025035,2025-06-03,2025-06-04,CUST-009,Customer 9,Home Office,West,Washington,Seattle,PRD-8625,Ergonomic Chair,Furniture,Chairs,1745.0,5,0.0,318.71
+ORD-2025036,2025-04-18,2025-04-21,CUST-014,Customer 14,Consumer,Central,Texas,Dallas,PRD-3868,Desk Organizer,Office Supplies,Storage,121.6,4,0.05,37.48
+ORD-2025037,2025-02-17,2025-02-21,CUST-054,Customer 54,Consumer,West,California,Los Angeles,PRD-8625,Ergonomic Chair,Furniture,Chairs,558.4,2,0.2,148.17
+ORD-2025038,2025-08-15,2025-08-20,CUST-046,Customer 46,Home Office,West,California,San Francisco,PRD-9345,Oak Shelf,Furniture,Bookcases,151.2,1,0.2,37.48
+ORD-2025039,2025-01-19,2025-01-22,CUST-038,Customer 38,Consumer,South,Florida,Miami,PRD-1134,Premium Paper Pack,Office Supplies,Paper,22.8,1,0.05,4.19
+ORD-2025040,2025-07-03,2025-07-05,CUST-044,Customer 44,Home Office,West,California,Los Angeles,PRD-9593,Wireless Mouse,Technology,Accessories,175.5,5,0.1,53.35
+ORD-2025041,2025-03-21,2025-03-23,CUST-011,Customer 11,Corporate,West,California,San Francisco,PRD-6243,Ultrabook 14,Technology,Laptops,6834.3,6,0.05,1913.25
+ORD-2025042,2025-12-09,2025-12-11,CUST-018,Customer 18,Corporate,West,California,Los Angeles,PRD-9593,Wireless Mouse,Technology,Accessories,35.1,1,0.1,4.6
+ORD-2025043,2025-06-29,2025-07-02,CUST-053,Customer 53,Consumer,West,Washington,Seattle,PRD-7468,Smartphone Pro,Technology,Phones,1258.2,2,0.1,195.65
+ORD-2025044,2025-05-23,2025-05-26,CUST-042,Customer 42,Corporate,Central,Illinois,Chicago,PRD-6633,Heavy Binder Set,Office Supplies,Binders,17.1,1,0.05,2.41
+ORD-2025045,2025-01-20,2025-01-21,CUST-039,Customer 39,Home Office,Central,Texas,Austin,PRD-5269,Standing Desk,Furniture,Tables,2333.25,5,0.15,202.06
+ORD-2025046,2025-04-08,2025-04-11,CUST-003,Customer 3,Home Office,West,Washington,Seattle,PRD-6633,Heavy Binder Set,Office Supplies,Binders,72.0,5,0.2,14.79
+ORD-2025047,2025-12-10,2025-12-12,CUST-024,Customer 24,Home Office,Central,Texas,Dallas,PRD-8625,Ergonomic Chair,Furniture,Chairs,837.6,3,0.2,196.87
+ORD-2025048,2025-06-03,2025-06-08,CUST-020,Customer 20,Consumer,Central,Texas,Austin,PRD-6633,Heavy Binder Set,Office Supplies,Binders,102.6,6,0.05,23.34
+ORD-2025049,2025-08-04,2025-08-08,CUST-044,Customer 44,Consumer,Central,Texas,Austin,PRD-1134,Premium Paper Pack,Office Supplies,Paper,120.0,5,0.0,22.79
+ORD-2025050,2025-08-09,2025-08-14,CUST-039,Customer 39,Corporate,South,Georgia,Atlanta,PRD-6633,Heavy Binder Set,Office Supplies,Binders,57.6,4,0.2,5.14
+ORD-2025051,2025-03-28,2025-03-29,CUST-019,Customer 19,Consumer,Central,Illinois,Chicago,PRD-3868,Desk Organizer,Office Supplies,Storage,51.2,2,0.2,5.7
+ORD-2025052,2025-03-17,2025-03-18,CUST-003,Customer 3,Home Office,West,California,Los Angeles,PRD-6243,Ultrabook 14,Technology,Laptops,3836.8,4,0.2,661.48
+ORD-2025053,2025-12-23,2025-12-27,CUST-032,Customer 32,Consumer,East,Pennsylvania,Philadelphia,PRD-8625,Ergonomic Chair,Furniture,Chairs,2094.0,6,0.0,681.2
+ORD-2025054,2025-08-06,2025-08-08,CUST-012,Customer 12,Consumer,South,Florida,Miami,PRD-3868,Desk Organizer,Office Supplies,Storage,160.0,5,0.0,52.96
+ORD-2025055,2025-08-22,2025-08-24,CUST-052,Customer 52,Corporate,Central,Texas,Austin,PRD-9345,Oak Shelf,Furniture,Bookcases,756.0,5,0.2,185.34
+ORD-2025056,2025-10-08,2025-10-12,CUST-011,Customer 11,Home Office,South,Georgia,Atlanta,PRD-6633,Heavy Binder Set,Office Supplies,Binders,28.8,2,0.2,2.99
+ORD-2025057,2025-09-06,2025-09-08,CUST-018,Customer 18,Home Office,Central,Illinois,Chicago,PRD-8625,Ergonomic Chair,Furniture,Chairs,994.65,3,0.05,172.6
+ORD-2025058,2025-02-11,2025-02-13,CUST-010,Customer 10,Corporate,East,Pennsylvania,Philadelphia,PRD-6243,Ultrabook 14,Technology,Laptops,2398.0,2,0.0,516.58
+ORD-2025059,2025-10-05,2025-10-09,CUST-027,Customer 27,Home Office,South,Georgia,Atlanta,PRD-7468,Smartphone Pro,Technology,Phones,2796.0,5,0.2,124.4
+ORD-2025060,2025-07-14,2025-07-18,CUST-001,Customer 1,Home Office,South,Georgia,Atlanta,PRD-5269,Standing Desk,Furniture,Tables,2196.0,5,0.2,458.89
+ORD-2025061,2025-04-23,2025-04-27,CUST-015,Customer 15,Corporate,South,Florida,Miami,PRD-5269,Standing Desk,Furniture,Tables,2086.2,4,0.05,529.56
+ORD-2025062,2025-03-26,2025-03-30,CUST-009,Customer 9,Consumer,West,California,Los Angeles,PRD-3868,Desk Organizer,Office Supplies,Storage,136.0,5,0.15,28.9
+ORD-2025063,2025-11-26,2025-11-30,CUST-009,Customer 9,Corporate,West,California,Los Angeles,PRD-8625,Ergonomic Chair,Furniture,Chairs,1326.2,4,0.05,197.18
+ORD-2025064,2025-06-22,2025-06-26,CUST-018,Customer 18,Corporate,West,California,Los Angeles,PRD-5269,Standing Desk,Furniture,Tables,439.2,1,0.2,72.06
+ORD-2025065,2025-04-25,2025-04-26,CUST-050,Customer 50,Consumer,West,California,San Francisco,PRD-1134,Premium Paper Pack,Office Supplies,Paper,48.0,2,0.0,12.62
+ORD-2025066,2025-03-06,2025-03-10,CUST-043,Customer 43,Consumer,East,Massachusetts,Boston,PRD-9593,Wireless Mouse,Technology,Accessories,222.3,6,0.05,61.44
+ORD-2025067,2025-11-07,2025-11-12,CUST-048,Customer 48,Corporate,East,Massachusetts,Boston,PRD-1134,Premium Paper Pack,Office Supplies,Paper,20.4,1,0.15,1.34
+ORD-2025068,2025-10-22,2025-10-26,CUST-026,Customer 26,Home Office,West,Washington,Seattle,PRD-1134,Premium Paper Pack,Office Supplies,Paper,115.2,6,0.2,11.04
+ORD-2025069,2025-06-04,2025-06-09,CUST-052,Customer 52,Consumer,West,California,Los Angeles,PRD-9593,Wireless Mouse,Technology,Accessories,175.5,5,0.1,40.74
+ORD-2025070,2025-09-17,2025-09-20,CUST-001,Customer 1,Corporate,West,California,Los Angeles,PRD-5269,Standing Desk,Furniture,Tables,1317.6,3,0.2,322.89
+ORD-2025071,2025-03-20,2025-03-24,CUST-012,Customer 12,Home Office,Central,Texas,Dallas,PRD-3868,Desk Organizer,Office Supplies,Storage,144.0,5,0.1,26.92
+ORD-2025072,2025-10-31,2025-11-03,CUST-021,Customer 21,Home Office,Central,Texas,Austin,PRD-7468,Smartphone Pro,Technology,Phones,1258.2,2,0.1,265.56
+ORD-2025073,2025-07-14,2025-07-17,CUST-002,Customer 2,Corporate,East,Massachusetts,Boston,PRD-5269,Standing Desk,Furniture,Tables,1043.1,2,0.05,295.72
+ORD-2025074,2025-05-24,2025-05-29,CUST-045,Customer 45,Corporate,West,Washington,Seattle,PRD-9345,Oak Shelf,Furniture,Bookcases,378.0,2,0.0,66.34
+ORD-2025075,2025-09-08,2025-09-13,CUST-049,Customer 49,Consumer,South,North Carolina,Charlotte,PRD-9593,Wireless Mouse,Technology,Accessories,210.6,6,0.1,38.56
+ORD-2025076,2025-02-17,2025-02-20,CUST-015,Customer 15,Home Office,East,Massachusetts,Boston,PRD-9345,Oak Shelf,Furniture,Bookcases,963.9,6,0.15,139.64
+ORD-2025077,2025-09-29,2025-10-02,CUST-028,Customer 28,Corporate,Central,Texas,Austin,PRD-3868,Desk Organizer,Office Supplies,Storage,172.8,6,0.1,24.59
+ORD-2025078,2025-04-29,2025-04-30,CUST-047,Customer 47,Consumer,West,Washington,Seattle,PRD-6243,Ultrabook 14,Technology,Laptops,4796.0,5,0.2,396.08
+ORD-2025079,2025-09-05,2025-09-08,CUST-047,Customer 47,Consumer,Central,Illinois,Chicago,PRD-3868,Desk Organizer,Office Supplies,Storage,60.8,2,0.05,9.26
+ORD-2025080,2025-06-04,2025-06-05,CUST-046,Customer 46,Consumer,Central,Illinois,Chicago,PRD-1134,Premium Paper Pack,Office Supplies,Paper,20.4,1,0.15,2.59
+ORD-2025081,2025-11-23,2025-11-27,CUST-007,Customer 7,Consumer,Central,Texas,Austin,PRD-9593,Wireless Mouse,Technology,Accessories,140.4,4,0.1,22.23
+ORD-2025082,2025-05-10,2025-05-14,CUST-008,Customer 8,Consumer,South,Florida,Miami,PRD-6243,Ultrabook 14,Technology,Laptops,4796.0,5,0.2,949.05
+ORD-2025083,2025-03-18,2025-03-23,CUST-020,Customer 20,Home Office,West,Washington,Seattle,PRD-7468,Smartphone Pro,Technology,Phones,2376.6,4,0.15,468.45
+ORD-2025084,2025-04-26,2025-05-01,CUST-025,Customer 25,Consumer,Central,Texas,Dallas,PRD-5269,Standing Desk,Furniture,Tables,2086.2,4,0.05,481.46
+ORD-2025085,2025-11-09,2025-11-10,CUST-049,Customer 49,Consumer,East,Massachusetts,Boston,PRD-9593,Wireless Mouse,Technology,Accessories,234.0,6,0.0,36.53
+ORD-2025086,2025-10-10,2025-10-11,CUST-011,Customer 11,Consumer,South,North Carolina,Charlotte,PRD-6243,Ultrabook 14,Technology,Laptops,5395.5,5,0.1,793.08
+ORD-2025087,2025-05-28,2025-05-31,CUST-045,Customer 45,Consumer,East,Massachusetts,Boston,PRD-8625,Ergonomic Chair,Furniture,Chairs,1779.9,6,0.15,377.47
+ORD-2025088,2025-08-06,2025-08-07,CUST-035,Customer 35,Corporate,East,Massachusetts,Boston,PRD-9593,Wireless Mouse,Technology,Accessories,78.0,2,0.0,10.43
+ORD-2025089,2025-11-01,2025-11-06,CUST-019,Customer 19,Corporate,South,North Carolina,Charlotte,PRD-8625,Ergonomic Chair,Furniture,Chairs,837.6,3,0.2,111.05
+ORD-2025090,2025-09-14,2025-09-19,CUST-032,Customer 32,Consumer,West,California,Los Angeles,PRD-8625,Ergonomic Chair,Furniture,Chairs,1989.3,6,0.05,475.15
+ORD-2025091,2025-02-16,2025-02-18,CUST-044,Customer 44,Consumer,West,Washington,Seattle,PRD-3868,Desk Organizer,Office Supplies,Storage,81.6,3,0.15,5.65
+ORD-2025092,2025-08-29,2025-09-03,CUST-042,Customer 42,Consumer,East,Pennsylvania,Philadelphia,PRD-5269,Standing Desk,Furniture,Tables,1756.8,4,0.2,399.28
+ORD-2025093,2025-08-29,2025-09-01,CUST-027,Customer 27,Corporate,West,California,San Francisco,PRD-5269,Standing Desk,Furniture,Tables,1482.3,3,0.1,355.08
+ORD-2025094,2025-12-06,2025-12-10,CUST-053,Customer 53,Corporate,South,Florida,Miami,PRD-1134,Premium Paper Pack,Office Supplies,Paper,68.4,3,0.05,11.93
+ORD-2025095,2025-09-21,2025-09-22,CUST-043,Customer 43,Corporate,South,Florida,Miami,PRD-6633,Heavy Binder Set,Office Supplies,Binders,30.6,2,0.15,4.38
+ORD-2025096,2025-11-17,2025-11-21,CUST-049,Customer 49,Home Office,Central,Texas,Dallas,PRD-7468,Smartphone Pro,Technology,Phones,1328.1,2,0.05,266.64
+ORD-2025097,2025-09-06,2025-09-07,CUST-002,Customer 2,Home Office,East,Pennsylvania,Philadelphia,PRD-3868,Desk Organizer,Office Supplies,Storage,60.8,2,0.05,13.78
+ORD-2025098,2025-07-28,2025-07-29,CUST-015,Customer 15,Corporate,West,Washington,Seattle,PRD-6243,Ultrabook 14,Technology,Laptops,2158.2,2,0.1,635.61
+ORD-2025099,2025-09-18,2025-09-21,CUST-027,Customer 27,Home Office,East,Massachusetts,Boston,PRD-5269,Standing Desk,Furniture,Tables,2745.0,5,0.0,571.58
+ORD-2025100,2025-09-18,2025-09-20,CUST-005,Customer 5,Corporate,Central,Texas,Dallas,PRD-5269,Standing Desk,Furniture,Tables,1647.0,3,0.0,304.78
+ORD-2025101,2025-10-28,2025-11-02,CUST-043,Customer 43,Home Office,South,North Carolina,Charlotte,PRD-8625,Ergonomic Chair,Furniture,Chairs,1326.2,4,0.05,234.02
+ORD-2025102,2025-07-13,2025-07-17,CUST-021,Customer 21,Corporate,East,Pennsylvania,Philadelphia,PRD-9593,Wireless Mouse,Technology,Accessories,156.0,4,0.0,49.43
+ORD-2025103,2025-01-23,2025-01-26,CUST-048,Customer 48,Corporate,South,Georgia,Atlanta,PRD-9345,Oak Shelf,Furniture,Bookcases,907.2,6,0.2,240.94
+ORD-2025104,2025-01-19,2025-01-21,CUST-033,Customer 33,Consumer,West,California,Los Angeles,PRD-6633,Heavy Binder Set,Office Supplies,Binders,15.3,1,0.15,4.12
+ORD-2025105,2025-03-15,2025-03-19,CUST-042,Customer 42,Home Office,South,Georgia,Atlanta,PRD-7468,Smartphone Pro,Technology,Phones,1782.45,3,0.15,390.93
+ORD-2025106,2025-02-11,2025-02-14,CUST-044,Customer 44,Consumer,Central,Texas,Dallas,PRD-6633,Heavy Binder Set,Office Supplies,Binders,97.2,6,0.1,27.28
+ORD-2025107,2025-11-13,2025-11-14,CUST-016,Customer 16,Consumer,Central,Illinois,Chicago,PRD-3868,Desk Organizer,Office Supplies,Storage,192.0,6,0.0,42.2
+ORD-2025108,2025-11-21,2025-11-22,CUST-029,Customer 29,Corporate,Central,Illinois,Chicago,PRD-9593,Wireless Mouse,Technology,Accessories,37.05,1,0.05,10.49
+ORD-2025109,2025-07-03,2025-07-06,CUST-028,Customer 28,Consumer,South,North Carolina,Charlotte,PRD-7468,Smartphone Pro,Technology,Phones,4194.0,6,0.0,667.25
+ORD-2025110,2025-11-09,2025-11-13,CUST-040,Customer 40,Corporate,South,North Carolina,Charlotte,PRD-1134,Premium Paper Pack,Office Supplies,Paper,48.0,2,0.0,10.85
+ORD-2025111,2025-08-24,2025-08-27,CUST-043,Customer 43,Corporate,Central,Texas,Dallas,PRD-6243,Ultrabook 14,Technology,Laptops,5995.0,5,0.0,821.24
+ORD-2025112,2025-10-28,2025-10-31,CUST-041,Customer 41,Corporate,Central,Texas,Austin,PRD-9345,Oak Shelf,Furniture,Bookcases,567.0,3,0.0,198.37
+ORD-2025113,2025-02-24,2025-02-26,CUST-025,Customer 25,Home Office,Central,Texas,Dallas,PRD-6633,Heavy Binder Set,Office Supplies,Binders,54.0,3,0.0,18.63
+ORD-2025114,2025-07-22,2025-07-25,CUST-001,Customer 1,Corporate,West,Washington,Seattle,PRD-3868,Desk Organizer,Office Supplies,Storage,172.8,6,0.1,46.92
+ORD-2025115,2025-04-28,2025-05-03,CUST-052,Customer 52,Home Office,East,Pennsylvania,Philadelphia,PRD-8625,Ergonomic Chair,Furniture,Chairs,837.6,3,0.2,179.06
+ORD-2025116,2025-12-15,2025-12-17,CUST-041,Customer 41,Home Office,West,California,Los Angeles,PRD-9593,Wireless Mouse,Technology,Accessories,156.0,4,0.0,39.52
+ORD-2025117,2025-03-09,2025-03-10,CUST-019,Customer 19,Corporate,South,Florida,Miami,PRD-9345,Oak Shelf,Furniture,Bookcases,378.0,2,0.0,113.74
+ORD-2025118,2025-09-29,2025-10-04,CUST-018,Customer 18,Corporate,South,Georgia,Atlanta,PRD-6243,Ultrabook 14,Technology,Laptops,6834.3,6,0.05,1947.59
+ORD-2025119,2025-02-08,2025-02-10,CUST-049,Customer 49,Consumer,South,North Carolina,Charlotte,PRD-9593,Wireless Mouse,Technology,Accessories,117.0,3,0.0,35.32
+ORD-2025120,2025-05-16,2025-05-21,CUST-008,Customer 8,Consumer,Central,Texas,Dallas,PRD-5269,Standing Desk,Furniture,Tables,1756.8,4,0.2,450.21
+ORD-2025121,2025-12-12,2025-12-14,CUST-031,Customer 31,Corporate,Central,Texas,Dallas,PRD-9593,Wireless Mouse,Technology,Accessories,62.4,2,0.2,3.4
+ORD-2025122,2025-12-25,2025-12-28,CUST-042,Customer 42,Consumer,East,New York,New York,PRD-8625,Ergonomic Chair,Furniture,Chairs,331.55,1,0.05,109.1
+ORD-2025123,2025-02-19,2025-02-21,CUST-035,Customer 35,Home Office,South,Georgia,Atlanta,PRD-6243,Ultrabook 14,Technology,Laptops,5755.2,6,0.2,1152.14
+ORD-2025124,2025-08-03,2025-08-08,CUST-048,Customer 48,Corporate,South,North Carolina,Charlotte,PRD-1134,Premium Paper Pack,Office Supplies,Paper,21.6,1,0.1,4.79
+ORD-2025125,2025-01-17,2025-01-20,CUST-014,Customer 14,Home Office,East,Massachusetts,Boston,PRD-5269,Standing Desk,Furniture,Tables,439.2,1,0.2,54.67
+ORD-2025126,2025-07-03,2025-07-04,CUST-026,Customer 26,Home Office,West,California,Los Angeles,PRD-8625,Ergonomic Chair,Furniture,Chairs,279.2,1,0.2,24.79
+ORD-2025127,2025-11-02,2025-11-03,CUST-004,Customer 4,Home Office,East,Pennsylvania,Philadelphia,PRD-8625,Ergonomic Chair,Furniture,Chairs,698.0,2,0.0,216.98
+ORD-2025128,2025-04-17,2025-04-22,CUST-014,Customer 14,Consumer,East,Pennsylvania,Philadelphia,PRD-6243,Ultrabook 14,Technology,Laptops,1139.05,1,0.05,338.79
+ORD-2025129,2025-03-08,2025-03-13,CUST-017,Customer 17,Consumer,West,California,San Francisco,PRD-7468,Smartphone Pro,Technology,Phones,664.05,1,0.05,187.06
+ORD-2025130,2025-10-29,2025-11-01,CUST-002,Customer 2,Home Office,West,California,San Francisco,PRD-6243,Ultrabook 14,Technology,Laptops,6474.6,6,0.1,1301.39
+ORD-2025131,2025-02-02,2025-02-06,CUST-029,Customer 29,Consumer,West,California,Los Angeles,PRD-9345,Oak Shelf,Furniture,Bookcases,945.0,5,0.0,318.89
+ORD-2025132,2025-12-04,2025-12-09,CUST-020,Customer 20,Consumer,West,California,San Francisco,PRD-9345,Oak Shelf,Furniture,Bookcases,680.4,4,0.1,121.14
+ORD-2025133,2025-09-09,2025-09-13,CUST-005,Customer 5,Home Office,East,New York,New York,PRD-6243,Ultrabook 14,Technology,Laptops,2278.1,2,0.05,554.93
+ORD-2025134,2025-10-08,2025-10-11,CUST-025,Customer 25,Home Office,Central,Texas,Austin,PRD-3868,Desk Organizer,Office Supplies,Storage,136.0,5,0.15,21.62
+ORD-2025135,2025-02-28,2025-03-05,CUST-047,Customer 47,Corporate,South,Florida,Miami,PRD-6243,Ultrabook 14,Technology,Laptops,4556.2,4,0.05,1322.69
+ORD-2025136,2025-08-01,2025-08-02,CUST-021,Customer 21,Consumer,Central,Texas,Austin,PRD-5269,Standing Desk,Furniture,Tables,878.4,2,0.2,221.61
+ORD-2025137,2025-02-16,2025-02-17,CUST-006,Customer 6,Home Office,Central,Illinois,Chicago,PRD-8625,Ergonomic Chair,Furniture,Chairs,1745.0,5,0.0,444.78
+ORD-2025138,2025-10-15,2025-10-18,CUST-043,Customer 43,Corporate,Central,Texas,Dallas,PRD-6243,Ultrabook 14,Technology,Laptops,3836.8,4,0.2,198.87
+ORD-2025139,2025-11-04,2025-11-07,CUST-023,Customer 23,Consumer,East,New York,New York,PRD-9593,Wireless Mouse,Technology,Accessories,210.6,6,0.1,27.71
+ORD-2025140,2025-06-29,2025-07-04,CUST-024,Customer 24,Home Office,East,Massachusetts,Boston,PRD-6243,Ultrabook 14,Technology,Laptops,5095.75,5,0.15,1024.87
+ORD-2025141,2025-10-13,2025-10-14,CUST-039,Customer 39,Corporate,Central,Illinois,Chicago,PRD-3868,Desk Organizer,Office Supplies,Storage,60.8,2,0.05,15.91
+ORD-2025142,2025-06-23,2025-06-26,CUST-001,Customer 1,Consumer,South,Florida,Miami,PRD-7468,Smartphone Pro,Technology,Phones,1118.4,2,0.2,207.61
+ORD-2025143,2025-02-16,2025-02-21,CUST-014,Customer 14,Corporate,South,Georgia,Atlanta,PRD-5269,Standing Desk,Furniture,Tables,1043.1,2,0.05,179.08
+ORD-2025144,2025-10-18,2025-10-23,CUST-006,Customer 6,Corporate,East,Pennsylvania,Philadelphia,PRD-7468,Smartphone Pro,Technology,Phones,559.2,1,0.2,32.86
+ORD-2025145,2025-12-05,2025-12-09,CUST-032,Customer 32,Corporate,South,Georgia,Atlanta,PRD-6633,Heavy Binder Set,Office Supplies,Binders,30.6,2,0.15,2.64
+ORD-2025146,2025-02-26,2025-03-01,CUST-044,Customer 44,Corporate,South,North Carolina,Charlotte,PRD-3868,Desk Organizer,Office Supplies,Storage,182.4,6,0.05,20.15
+ORD-2025147,2025-11-03,2025-11-04,CUST-001,Customer 1,Consumer,East,New York,New York,PRD-6243,Ultrabook 14,Technology,Laptops,3417.15,3,0.05,599.6
+ORD-2025148,2025-09-12,2025-09-16,CUST-012,Customer 12,Consumer,East,Pennsylvania,Philadelphia,PRD-6243,Ultrabook 14,Technology,Laptops,4796.0,5,0.2,1081.14
+ORD-2025149,2025-07-23,2025-07-24,CUST-028,Customer 28,Home Office,West,California,Los Angeles,PRD-6243,Ultrabook 14,Technology,Laptops,5395.5,5,0.1,1143.21
+ORD-2025150,2025-11-24,2025-11-28,CUST-019,Customer 19,Home Office,West,California,Los Angeles,PRD-6243,Ultrabook 14,Technology,Laptops,2038.3,2,0.15,338.0
+ORD-2025151,2025-07-05,2025-07-06,CUST-028,Customer 28,Corporate,South,North Carolina,Charlotte,PRD-7468,Smartphone Pro,Technology,Phones,2376.6,4,0.15,185.59
+ORD-2025152,2025-06-23,2025-06-25,CUST-022,Customer 22,Corporate,West,Washington,Seattle,PRD-7468,Smartphone Pro,Technology,Phones,3495.0,5,0.0,1147.63
+ORD-2025153,2025-06-29,2025-07-01,CUST-016,Customer 16,Home Office,Central,Illinois,Chicago,PRD-7468,Smartphone Pro,Technology,Phones,1188.3,2,0.15,113.08
+ORD-2025154,2025-02-08,2025-02-10,CUST-050,Customer 50,Home Office,South,North Carolina,Charlotte,PRD-6633,Heavy Binder Set,Office Supplies,Binders,81.0,5,0.1,19.17
+ORD-2025155,2025-11-26,2025-12-01,CUST-021,Customer 21,Corporate,East,Massachusetts,Boston,PRD-6633,Heavy Binder Set,Office Supplies,Binders,16.2,1,0.1,2.94
+ORD-2025156,2025-05-21,2025-05-26,CUST-004,Customer 4,Corporate,West,California,Los Angeles,PRD-9345,Oak Shelf,Furniture,Bookcases,680.4,4,0.1,60.32
+ORD-2025157,2025-05-27,2025-05-28,CUST-042,Customer 42,Home Office,South,Georgia,Atlanta,PRD-9593,Wireless Mouse,Technology,Accessories,165.75,5,0.15,46.32
+ORD-2025158,2025-01-22,2025-01-26,CUST-052,Customer 52,Consumer,East,Massachusetts,Boston,PRD-3868,Desk Organizer,Office Supplies,Storage,144.0,5,0.1,28.13
+ORD-2025159,2025-08-19,2025-08-20,CUST-052,Customer 52,Home Office,West,Washington,Seattle,PRD-9345,Oak Shelf,Furniture,Bookcases,1134.0,6,0.0,146.29
+ORD-2025160,2025-08-13,2025-08-17,CUST-034,Customer 34,Corporate,East,Massachusetts,Boston,PRD-3868,Desk Organizer,Office Supplies,Storage,91.2,3,0.05,17.25
+ORD-2025161,2025-12-14,2025-12-19,CUST-004,Customer 4,Corporate,Central,Illinois,Chicago,PRD-3868,Desk Organizer,Office Supplies,Storage,96.0,3,0.0,23.84
+ORD-2025162,2025-05-26,2025-05-29,CUST-047,Customer 47,Corporate,East,Massachusetts,Boston,PRD-3868,Desk Organizer,Office Supplies,Storage,27.2,1,0.15,5.78
+ORD-2025163,2025-06-08,2025-06-12,CUST-009,Customer 9,Corporate,West,California,Los Angeles,PRD-3868,Desk Organizer,Office Supplies,Storage,144.0,5,0.1,32.83
+ORD-2025164,2025-03-07,2025-03-12,CUST-006,Customer 6,Consumer,South,North Carolina,Charlotte,PRD-3868,Desk Organizer,Office Supplies,Storage,96.0,3,0.0,19.53
+ORD-2025165,2025-04-20,2025-04-23,CUST-050,Customer 50,Consumer,East,New York,New York,PRD-8625,Ergonomic Chair,Furniture,Chairs,698.0,2,0.0,131.25
+ORD-2025166,2025-09-17,2025-09-22,CUST-054,Customer 54,Corporate,West,Washington,Seattle,PRD-3868,Desk Organizer,Office Supplies,Storage,81.6,3,0.15,7.36
+ORD-2025167,2025-03-20,2025-03-22,CUST-012,Customer 12,Home Office,East,Pennsylvania,Philadelphia,PRD-3868,Desk Organizer,Office Supplies,Storage,128.0,4,0.0,27.46
+ORD-2025168,2025-05-02,2025-05-06,CUST-040,Customer 40,Corporate,South,Florida,Miami,PRD-9345,Oak Shelf,Furniture,Bookcases,945.0,5,0.0,180.66
+ORD-2025169,2025-04-10,2025-04-13,CUST-044,Customer 44,Consumer,South,Georgia,Atlanta,PRD-6633,Heavy Binder Set,Office Supplies,Binders,61.2,4,0.15,11.1
+ORD-2025170,2025-04-13,2025-04-18,CUST-009,Customer 9,Home Office,South,Georgia,Atlanta,PRD-8625,Ergonomic Chair,Furniture,Chairs,1745.0,5,0.0,494.92
+ORD-2025171,2025-03-05,2025-03-08,CUST-006,Customer 6,Consumer,South,North Carolina,Charlotte,PRD-6243,Ultrabook 14,Technology,Laptops,2158.2,2,0.1,218.18
+ORD-2025172,2025-08-19,2025-08-22,CUST-002,Customer 2,Consumer,South,North Carolina,Charlotte,PRD-8625,Ergonomic Chair,Furniture,Chairs,1047.0,3,0.0,218.63
+ORD-2025173,2025-07-11,2025-07-13,CUST-002,Customer 2,Corporate,Central,Illinois,Chicago,PRD-8625,Ergonomic Chair,Furniture,Chairs,698.0,2,0.0,129.82
+ORD-2025174,2025-12-23,2025-12-25,CUST-049,Customer 49,Consumer,South,North Carolina,Charlotte,PRD-6633,Heavy Binder Set,Office Supplies,Binders,18.0,1,0.0,2.24
+ORD-2025175,2025-03-18,2025-03-23,CUST-047,Customer 47,Consumer,South,Florida,Miami,PRD-3868,Desk Organizer,Office Supplies,Storage,96.0,3,0.0,18.17
+ORD-2025176,2025-05-03,2025-05-07,CUST-041,Customer 41,Home Office,West,California,San Francisco,PRD-6633,Heavy Binder Set,Office Supplies,Binders,61.2,4,0.15,11.22
+ORD-2025177,2025-09-21,2025-09-26,CUST-016,Customer 16,Home Office,Central,Texas,Austin,PRD-1134,Premium Paper Pack,Office Supplies,Paper,20.4,1,0.15,2.88
+ORD-2025178,2025-08-02,2025-08-04,CUST-043,Customer 43,Home Office,Central,Illinois,Chicago,PRD-1134,Premium Paper Pack,Office Supplies,Paper,102.0,5,0.15,18.02
+ORD-2025179,2025-10-11,2025-10-12,CUST-025,Customer 25,Consumer,South,Georgia,Atlanta,PRD-8625,Ergonomic Chair,Furniture,Chairs,837.6,3,0.2,36.63
+ORD-2025180,2025-06-26,2025-06-28,CUST-047,Customer 47,Corporate,West,Washington,Seattle,PRD-3868,Desk Organizer,Office Supplies,Storage,182.4,6,0.05,23.84
+ORD-2025181,2025-10-07,2025-10-10,CUST-053,Customer 53,Consumer,South,North Carolina,Charlotte,PRD-1134,Premium Paper Pack,Office Supplies,Paper,76.8,4,0.2,6.29
+ORD-2025182,2025-02-02,2025-02-06,CUST-003,Customer 3,Home Office,West,California,San Francisco,PRD-8625,Ergonomic Chair,Furniture,Chairs,331.55,1,0.05,104.33
+ORD-2025183,2025-07-23,2025-07-28,CUST-031,Customer 31,Corporate,East,Massachusetts,Boston,PRD-8625,Ergonomic Chair,Furniture,Chairs,1047.0,3,0.0,334.13
+ORD-2025184,2025-05-20,2025-05-21,CUST-052,Customer 52,Consumer,South,North Carolina,Charlotte,PRD-5269,Standing Desk,Furniture,Tables,1976.4,4,0.1,312.23
+ORD-2025185,2025-09-12,2025-09-16,CUST-024,Customer 24,Consumer,West,Washington,Seattle,PRD-6633,Heavy Binder Set,Office Supplies,Binders,72.0,4,0.0,15.77
+ORD-2025186,2025-10-07,2025-10-10,CUST-021,Customer 21,Home Office,Central,Texas,Dallas,PRD-7468,Smartphone Pro,Technology,Phones,1992.15,3,0.05,403.53
+ORD-2025187,2025-08-07,2025-08-09,CUST-045,Customer 45,Corporate,South,Florida,Miami,PRD-5269,Standing Desk,Furniture,Tables,3129.3,6,0.05,755.46
+ORD-2025188,2025-05-21,2025-05-22,CUST-005,Customer 5,Consumer,South,Georgia,Atlanta,PRD-3868,Desk Organizer,Office Supplies,Storage,128.0,5,0.2,25.12
+ORD-2025189,2025-03-15,2025-03-20,CUST-044,Customer 44,Corporate,East,New York,New York,PRD-8625,Ergonomic Chair,Furniture,Chairs,558.4,2,0.2,69.38
+ORD-2025190,2025-10-18,2025-10-19,CUST-039,Customer 39,Home Office,South,Georgia,Atlanta,PRD-9593,Wireless Mouse,Technology,Accessories,105.3,3,0.1,26.91
+ORD-2025191,2025-03-12,2025-03-17,CUST-024,Customer 24,Corporate,Central,Illinois,Chicago,PRD-5269,Standing Desk,Furniture,Tables,549.0,1,0.0,158.77
+ORD-2025192,2025-09-23,2025-09-27,CUST-036,Customer 36,Corporate,Central,Texas,Dallas,PRD-6243,Ultrabook 14,Technology,Laptops,4796.0,4,0.0,1674.59
+ORD-2025193,2025-12-22,2025-12-26,CUST-013,Customer 13,Consumer,West,California,Los Angeles,PRD-7468,Smartphone Pro,Technology,Phones,1118.4,2,0.2,159.23
+ORD-2025194,2025-12-16,2025-12-19,CUST-043,Customer 43,Consumer,West,Washington,Seattle,PRD-9345,Oak Shelf,Furniture,Bookcases,897.75,5,0.05,273.82
+ORD-2025195,2025-12-25,2025-12-27,CUST-051,Customer 51,Corporate,East,New York,New York,PRD-9345,Oak Shelf,Furniture,Bookcases,378.0,2,0.0,65.94
+ORD-2025196,2025-01-14,2025-01-17,CUST-036,Customer 36,Consumer,South,North Carolina,Charlotte,PRD-6633,Heavy Binder Set,Office Supplies,Binders,30.6,2,0.15,8.06
+ORD-2025197,2025-06-08,2025-06-12,CUST-046,Customer 46,Corporate,South,Georgia,Atlanta,PRD-6633,Heavy Binder Set,Office Supplies,Binders,90.0,5,0.0,13.39
+ORD-2025198,2025-11-25,2025-11-26,CUST-029,Customer 29,Consumer,Central,Illinois,Chicago,PRD-9345,Oak Shelf,Furniture,Bookcases,756.0,5,0.2,132.44
+ORD-2025199,2025-08-10,2025-08-15,CUST-004,Customer 4,Home Office,East,Massachusetts,Boston,PRD-9593,Wireless Mouse,Technology,Accessories,78.0,2,0.0,15.15
+ORD-2025200,2025-04-26,2025-04-29,CUST-034,Customer 34,Home Office,Central,Illinois,Chicago,PRD-8625,Ergonomic Chair,Furniture,Chairs,1779.9,6,0.15,219.15
+ORD-2025201,2025-06-05,2025-06-10,CUST-035,Customer 35,Home Office,East,Pennsylvania,Philadelphia,PRD-9593,Wireless Mouse,Technology,Accessories,195.0,5,0.0,31.08
+ORD-2025202,2025-11-06,2025-11-09,CUST-054,Customer 54,Corporate,West,California,San Francisco,PRD-1134,Premium Paper Pack,Office Supplies,Paper,19.2,1,0.2,4.17
+ORD-2025203,2025-11-30,2025-12-02,CUST-050,Customer 50,Corporate,West,California,Los Angeles,PRD-6633,Heavy Binder Set,Office Supplies,Binders,91.8,6,0.15,11.62
+ORD-2025204,2025-09-05,2025-09-07,CUST-052,Customer 52,Corporate,Central,Texas,Austin,PRD-6633,Heavy Binder Set,Office Supplies,Binders,14.4,1,0.2,0.77
+ORD-2025205,2025-08-01,2025-08-05,CUST-030,Customer 30,Corporate,East,Massachusetts,Boston,PRD-6243,Ultrabook 14,Technology,Laptops,6834.3,6,0.05,1837.51
+ORD-2025206,2025-07-24,2025-07-26,CUST-049,Customer 49,Corporate,West,California,Los Angeles,PRD-9345,Oak Shelf,Furniture,Bookcases,340.2,2,0.1,36.8
+ORD-2025207,2025-05-07,2025-05-09,CUST-007,Customer 7,Consumer,South,North Carolina,Charlotte,PRD-6243,Ultrabook 14,Technology,Laptops,4796.0,4,0.0,1637.44
+ORD-2025208,2025-06-17,2025-06-22,CUST-047,Customer 47,Corporate,East,Massachusetts,Boston,PRD-8625,Ergonomic Chair,Furniture,Chairs,1570.5,5,0.1,305.8
+ORD-2025209,2025-09-12,2025-09-13,CUST-006,Customer 6,Consumer,South,Florida,Miami,PRD-9345,Oak Shelf,Furniture,Bookcases,321.3,2,0.15,45.36
+ORD-2025210,2025-05-25,2025-05-29,CUST-039,Customer 39,Corporate,South,Georgia,Atlanta,PRD-3868,Desk Organizer,Office Supplies,Storage,160.0,5,0.0,50.38
+ORD-2025211,2025-03-10,2025-03-13,CUST-047,Customer 47,Consumer,Central,Illinois,Chicago,PRD-5269,Standing Desk,Furniture,Tables,2196.0,4,0.0,551.56
+ORD-2025212,2025-07-05,2025-07-10,CUST-019,Customer 19,Consumer,South,North Carolina,Charlotte,PRD-6243,Ultrabook 14,Technology,Laptops,3057.45,3,0.15,661.91
+ORD-2025213,2025-03-07,2025-03-08,CUST-026,Customer 26,Home Office,Central,Illinois,Chicago,PRD-5269,Standing Desk,Furniture,Tables,933.3,2,0.15,165.29
+ORD-2025214,2025-01-21,2025-01-22,CUST-003,Customer 3,Home Office,Central,Texas,Austin,PRD-9593,Wireless Mouse,Technology,Accessories,175.5,5,0.1,20.05
+ORD-2025215,2025-03-13,2025-03-16,CUST-040,Customer 40,Home Office,South,North Carolina,Charlotte,PRD-8625,Ergonomic Chair,Furniture,Chairs,1989.3,6,0.05,470.58
+ORD-2025216,2025-09-18,2025-09-23,CUST-032,Customer 32,Consumer,Central,Texas,Austin,PRD-3868,Desk Organizer,Office Supplies,Storage,30.4,1,0.05,5.36
+ORD-2025217,2025-08-02,2025-08-07,CUST-020,Customer 20,Home Office,West,Washington,Seattle,PRD-3868,Desk Organizer,Office Supplies,Storage,121.6,4,0.05,39.21
+ORD-2025218,2025-10-23,2025-10-25,CUST-047,Customer 47,Corporate,South,Florida,Miami,PRD-9593,Wireless Mouse,Technology,Accessories,156.0,5,0.2,32.12
+ORD-2025219,2025-03-17,2025-03-19,CUST-003,Customer 3,Consumer,West,California,San Francisco,PRD-3868,Desk Organizer,Office Supplies,Storage,28.8,1,0.1,4.38
+ORD-2025220,2025-07-31,2025-08-02,CUST-027,Customer 27,Home Office,South,North Carolina,Charlotte,PRD-3868,Desk Organizer,Office Supplies,Storage,192.0,6,0.0,54.21
+ORD-2025221,2025-04-17,2025-04-22,CUST-021,Customer 21,Corporate,South,Georgia,Atlanta,PRD-6633,Heavy Binder Set,Office Supplies,Binders,32.4,2,0.1,9.39
+ORD-2025222,2025-10-07,2025-10-10,CUST-044,Customer 44,Corporate,Central,Texas,Dallas,PRD-3868,Desk Organizer,Office Supplies,Storage,128.0,4,0.0,43.54
+ORD-2025223,2025-10-13,2025-10-16,CUST-015,Customer 15,Corporate,East,Pennsylvania,Philadelphia,PRD-5269,Standing Desk,Furniture,Tables,2964.6,6,0.1,453.34
+ORD-2025224,2025-10-14,2025-10-17,CUST-019,Customer 19,Corporate,South,Georgia,Atlanta,PRD-9593,Wireless Mouse,Technology,Accessories,117.0,3,0.0,21.86
+ORD-2025225,2025-02-10,2025-02-13,CUST-029,Customer 29,Home Office,South,Florida,Miami,PRD-6633,Heavy Binder Set,Office Supplies,Binders,30.6,2,0.15,3.74
+ORD-2025226,2025-12-23,2025-12-26,CUST-009,Customer 9,Consumer,East,New York,New York,PRD-9593,Wireless Mouse,Technology,Accessories,31.2,1,0.2,7.74
+ORD-2025227,2025-11-23,2025-11-25,CUST-004,Customer 4,Consumer,Central,Texas,Dallas,PRD-6243,Ultrabook 14,Technology,Laptops,4796.0,4,0.0,1326.93
+ORD-2025228,2025-01-03,2025-01-08,CUST-011,Customer 11,Corporate,South,Georgia,Atlanta,PRD-9345,Oak Shelf,Furniture,Bookcases,1134.0,6,0.0,333.24
+ORD-2025229,2025-06-14,2025-06-17,CUST-042,Customer 42,Consumer,East,Pennsylvania,Philadelphia,PRD-7468,Smartphone Pro,Technology,Phones,3355.2,6,0.2,790.41
+ORD-2025230,2025-03-31,2025-04-04,CUST-054,Customer 54,Corporate,South,Georgia,Atlanta,PRD-7468,Smartphone Pro,Technology,Phones,1118.4,2,0.2,292.23
+ORD-2025231,2025-01-20,2025-01-21,CUST-020,Customer 20,Home Office,West,California,Los Angeles,PRD-3868,Desk Organizer,Office Supplies,Storage,86.4,3,0.1,26.57
+ORD-2025232,2025-09-26,2025-09-30,CUST-009,Customer 9,Corporate,Central,Illinois,Chicago,PRD-6633,Heavy Binder Set,Office Supplies,Binders,17.1,1,0.05,2.35
+ORD-2025233,2025-11-28,2025-12-01,CUST-046,Customer 46,Consumer,Central,Texas,Austin,PRD-7468,Smartphone Pro,Technology,Phones,2796.0,5,0.2,598.83
+ORD-2025234,2025-11-09,2025-11-13,CUST-053,Customer 53,Consumer,Central,Illinois,Chicago,PRD-9345,Oak Shelf,Furniture,Bookcases,604.8,4,0.2,37.46
+ORD-2025235,2025-09-02,2025-09-05,CUST-016,Customer 16,Corporate,South,Florida,Miami,PRD-6243,Ultrabook 14,Technology,Laptops,4556.2,4,0.05,1455.38
+ORD-2025236,2025-10-26,2025-10-31,CUST-001,Customer 1,Corporate,Central,Texas,Dallas,PRD-9345,Oak Shelf,Furniture,Bookcases,378.0,2,0.0,103.42
+ORD-2025237,2025-06-07,2025-06-09,CUST-026,Customer 26,Corporate,Central,Texas,Dallas,PRD-3868,Desk Organizer,Office Supplies,Storage,25.6,1,0.2,6.42
+ORD-2025238,2025-07-08,2025-07-13,CUST-015,Customer 15,Corporate,South,Florida,Miami,PRD-7468,Smartphone Pro,Technology,Phones,2236.8,4,0.2,598.19
+ORD-2025239,2025-08-01,2025-08-06,CUST-031,Customer 31,Consumer,East,New York,New York,PRD-3868,Desk Organizer,Office Supplies,Storage,163.2,6,0.15,42.57
+ORD-2025240,2025-09-27,2025-10-01,CUST-034,Customer 34,Home Office,West,Washington,Seattle,PRD-6633,Heavy Binder Set,Office Supplies,Binders,18.0,1,0.0,5.59
+ORD-2025241,2025-04-14,2025-04-19,CUST-035,Customer 35,Home Office,Central,Texas,Dallas,PRD-7468,Smartphone Pro,Technology,Phones,2796.0,4,0.0,773.0
+ORD-2025242,2025-10-26,2025-10-30,CUST-006,Customer 6,Home Office,West,California,Los Angeles,PRD-6633,Heavy Binder Set,Office Supplies,Binders,30.6,2,0.15,4.76
+ORD-2025243,2025-01-30,2025-02-04,CUST-030,Customer 30,Home Office,West,California,Los Angeles,PRD-6633,Heavy Binder Set,Office Supplies,Binders,54.0,3,0.0,15.74
+ORD-2025244,2025-02-07,2025-02-08,CUST-028,Customer 28,Corporate,West,Washington,Seattle,PRD-9345,Oak Shelf,Furniture,Bookcases,189.0,1,0.0,65.55
+ORD-2025245,2025-01-17,2025-01-20,CUST-027,Customer 27,Corporate,South,Georgia,Atlanta,PRD-7468,Smartphone Pro,Technology,Phones,2516.4,4,0.1,704.62
+ORD-2025246,2025-07-12,2025-07-13,CUST-044,Customer 44,Home Office,East,Pennsylvania,Philadelphia,PRD-3868,Desk Organizer,Office Supplies,Storage,96.0,3,0.0,15.46
+ORD-2025247,2025-07-21,2025-07-26,CUST-009,Customer 9,Home Office,West,California,San Francisco,PRD-1134,Premium Paper Pack,Office Supplies,Paper,64.8,3,0.1,15.22
+ORD-2025248,2025-08-06,2025-08-11,CUST-025,Customer 25,Home Office,South,Georgia,Atlanta,PRD-7468,Smartphone Pro,Technology,Phones,1328.1,2,0.05,190.38
+ORD-2025249,2025-02-27,2025-02-28,CUST-052,Customer 52,Consumer,West,California,San Francisco,PRD-6633,Heavy Binder Set,Office Supplies,Binders,36.0,2,0.0,5.16
+ORD-2025250,2025-08-17,2025-08-22,CUST-044,Customer 44,Home Office,East,Pennsylvania,Philadelphia,PRD-1134,Premium Paper Pack,Office Supplies,Paper,21.6,1,0.1,3.91
+ORD-2025251,2025-04-22,2025-04-23,CUST-009,Customer 9,Home Office,East,Pennsylvania,Philadelphia,PRD-6633,Heavy Binder Set,Office Supplies,Binders,85.5,5,0.05,19.91
+ORD-2025252,2025-06-14,2025-06-16,CUST-020,Customer 20,Home Office,East,Massachusetts,Boston,PRD-9593,Wireless Mouse,Technology,Accessories,111.15,3,0.05,12.67
+ORD-2025253,2025-03-31,2025-04-04,CUST-036,Customer 36,Corporate,Central,Texas,Dallas,PRD-8625,Ergonomic Chair,Furniture,Chairs,1884.6,6,0.1,491.38
+ORD-2025254,2025-12-23,2025-12-27,CUST-027,Customer 27,Consumer,South,Florida,Miami,PRD-6243,Ultrabook 14,Technology,Laptops,5395.5,5,0.1,730.67
+ORD-2025255,2025-06-03,2025-06-05,CUST-052,Customer 52,Consumer,South,Georgia,Atlanta,PRD-8625,Ergonomic Chair,Furniture,Chairs,1483.25,5,0.15,134.74
+ORD-2025256,2025-05-11,2025-05-13,CUST-022,Customer 22,Consumer,South,Georgia,Atlanta,PRD-1134,Premium Paper Pack,Office Supplies,Paper,20.4,1,0.15,4.62
+ORD-2025257,2025-01-27,2025-01-30,CUST-025,Customer 25,Home Office,West,California,San Francisco,PRD-3868,Desk Organizer,Office Supplies,Storage,54.4,2,0.15,12.33
+ORD-2025258,2025-04-22,2025-04-26,CUST-014,Customer 14,Corporate,West,California,San Francisco,PRD-5269,Standing Desk,Furniture,Tables,878.4,2,0.2,58.84
+ORD-2025259,2025-05-05,2025-05-10,CUST-046,Customer 46,Home Office,East,Pennsylvania,Philadelphia,PRD-6243,Ultrabook 14,Technology,Laptops,3417.15,3,0.05,640.89
+ORD-2025260,2025-11-29,2025-12-02,CUST-020,Customer 20,Corporate,South,Georgia,Atlanta,PRD-5269,Standing Desk,Furniture,Tables,439.2,1,0.2,64.99
+ORD-2025261,2025-04-15,2025-04-18,CUST-021,Customer 21,Home Office,East,Pennsylvania,Philadelphia,PRD-8625,Ergonomic Chair,Furniture,Chairs,698.0,2,0.0,125.62
+ORD-2025262,2025-10-24,2025-10-28,CUST-019,Customer 19,Corporate,Central,Illinois,Chicago,PRD-7468,Smartphone Pro,Technology,Phones,2376.6,4,0.15,598.13
+ORD-2025263,2025-10-09,2025-10-12,CUST-017,Customer 17,Consumer,South,Georgia,Atlanta,PRD-9345,Oak Shelf,Furniture,Bookcases,302.4,2,0.2,67.39
+ORD-2025264,2025-03-13,2025-03-18,CUST-032,Customer 32,Home Office,West,Washington,Seattle,PRD-9593,Wireless Mouse,Technology,Accessories,39.0,1,0.0,13.16
+ORD-2025265,2025-01-25,2025-01-26,CUST-027,Customer 27,Home Office,East,New York,New York,PRD-9593,Wireless Mouse,Technology,Accessories,234.0,6,0.0,28.57
+ORD-2025266,2025-08-22,2025-08-25,CUST-004,Customer 4,Home Office,South,North Carolina,Charlotte,PRD-3868,Desk Organizer,Office Supplies,Storage,128.0,4,0.0,15.55
+ORD-2025267,2025-07-30,2025-07-31,CUST-002,Customer 2,Home Office,Central,Texas,Dallas,PRD-3868,Desk Organizer,Office Supplies,Storage,96.0,3,0.0,22.61
+ORD-2025268,2025-12-12,2025-12-16,CUST-052,Customer 52,Home Office,West,Washington,Seattle,PRD-7468,Smartphone Pro,Technology,Phones,1398.0,2,0.0,229.47
+ORD-2025269,2025-05-10,2025-05-13,CUST-018,Customer 18,Home Office,Central,Texas,Austin,PRD-8625,Ergonomic Chair,Furniture,Chairs,1186.6,4,0.15,137.57
+ORD-2025270,2025-04-26,2025-04-29,CUST-044,Customer 44,Corporate,West,California,San Francisco,PRD-9593,Wireless Mouse,Technology,Accessories,140.4,4,0.1,23.41
+ORD-2025271,2025-01-29,2025-01-30,CUST-045,Customer 45,Consumer,South,Georgia,Atlanta,PRD-7468,Smartphone Pro,Technology,Phones,3984.3,6,0.05,916.97
+ORD-2025272,2025-09-28,2025-09-29,CUST-015,Customer 15,Corporate,South,Georgia,Atlanta,PRD-9593,Wireless Mouse,Technology,Accessories,39.0,1,0.0,10.82
+ORD-2025273,2025-10-06,2025-10-11,CUST-043,Customer 43,Home Office,Central,Illinois,Chicago,PRD-7468,Smartphone Pro,Technology,Phones,1188.3,2,0.15,110.71
+ORD-2025274,2025-07-23,2025-07-24,CUST-020,Customer 20,Corporate,East,Pennsylvania,Philadelphia,PRD-9593,Wireless Mouse,Technology,Accessories,124.8,4,0.2,30.73
+ORD-2025275,2025-07-16,2025-07-18,CUST-051,Customer 51,Corporate,West,Washington,Seattle,PRD-3868,Desk Organizer,Office Supplies,Storage,182.4,6,0.05,20.49
+ORD-2025276,2025-04-29,2025-04-30,CUST-022,Customer 22,Corporate,South,Georgia,Atlanta,PRD-3868,Desk Organizer,Office Supplies,Storage,25.6,1,0.2,2.63
+ORD-2025277,2025-09-09,2025-09-11,CUST-023,Customer 23,Consumer,South,Florida,Miami,PRD-6633,Heavy Binder Set,Office Supplies,Binders,91.8,6,0.15,19.46
+ORD-2025278,2025-11-13,2025-11-16,CUST-052,Customer 52,Home Office,West,California,San Francisco,PRD-9593,Wireless Mouse,Technology,Accessories,117.0,3,0.0,24.27
+ORD-2025279,2025-03-20,2025-03-24,CUST-021,Customer 21,Corporate,West,California,San Francisco,PRD-8625,Ergonomic Chair,Furniture,Chairs,942.3,3,0.1,153.39
+ORD-2025280,2025-02-22,2025-02-24,CUST-006,Customer 6,Consumer,South,North Carolina,Charlotte,PRD-6243,Ultrabook 14,Technology,Laptops,5095.75,5,0.15,783.98
+ORD-2025281,2025-02-15,2025-02-18,CUST-036,Customer 36,Consumer,Central,Texas,Austin,PRD-9593,Wireless Mouse,Technology,Accessories,37.05,1,0.05,7.23
+ORD-2025282,2025-10-14,2025-10-16,CUST-037,Customer 37,Corporate,South,Florida,Miami,PRD-1134,Premium Paper Pack,Office Supplies,Paper,45.6,2,0.05,7.72
+ORD-2025283,2025-03-16,2025-03-17,CUST-011,Customer 11,Consumer,South,Georgia,Atlanta,PRD-5269,Standing Desk,Furniture,Tables,2196.0,4,0.0,445.92
+ORD-2025284,2025-11-17,2025-11-21,CUST-039,Customer 39,Corporate,South,Florida,Miami,PRD-1134,Premium Paper Pack,Office Supplies,Paper,45.6,2,0.05,4.63
+ORD-2025285,2025-06-20,2025-06-25,CUST-025,Customer 25,Corporate,Central,Texas,Austin,PRD-5269,Standing Desk,Furniture,Tables,2799.9,6,0.15,255.66
+ORD-2025286,2025-11-05,2025-11-07,CUST-031,Customer 31,Corporate,South,Georgia,Atlanta,PRD-8625,Ergonomic Chair,Furniture,Chairs,837.6,3,0.2,167.39
+ORD-2025287,2025-10-22,2025-10-24,CUST-021,Customer 21,Home Office,South,Georgia,Atlanta,PRD-5269,Standing Desk,Furniture,Tables,466.65,1,0.15,49.44
+ORD-2025288,2025-04-03,2025-04-08,CUST-002,Customer 2,Corporate,East,Massachusetts,Boston,PRD-6633,Heavy Binder Set,Office Supplies,Binders,43.2,3,0.2,2.42
+ORD-2025289,2025-12-11,2025-12-15,CUST-009,Customer 9,Corporate,East,Massachusetts,Boston,PRD-6633,Heavy Binder Set,Office Supplies,Binders,108.0,6,0.0,30.73
+ORD-2025290,2025-02-07,2025-02-11,CUST-039,Customer 39,Consumer,South,North Carolina,Charlotte,PRD-9345,Oak Shelf,Furniture,Bookcases,756.0,5,0.2,102.97
+ORD-2025291,2025-07-04,2025-07-09,CUST-039,Customer 39,Home Office,West,California,San Francisco,PRD-1134,Premium Paper Pack,Office Supplies,Paper,115.2,6,0.2,14.01
+ORD-2025292,2025-11-10,2025-11-11,CUST-037,Customer 37,Corporate,South,Georgia,Atlanta,PRD-3868,Desk Organizer,Office Supplies,Storage,128.0,4,0.0,15.67
+ORD-2025293,2025-04-24,2025-04-29,CUST-048,Customer 48,Home Office,East,Massachusetts,Boston,PRD-3868,Desk Organizer,Office Supplies,Storage,86.4,3,0.1,16.11
+ORD-2025294,2025-10-29,2025-11-03,CUST-010,Customer 10,Consumer,South,Florida,Miami,PRD-8625,Ergonomic Chair,Furniture,Chairs,942.3,3,0.1,274.89
+ORD-2025295,2025-03-01,2025-03-03,CUST-023,Customer 23,Consumer,South,Florida,Miami,PRD-5269,Standing Desk,Furniture,Tables,2470.5,5,0.1,395.55
+ORD-2025296,2025-08-13,2025-08-17,CUST-021,Customer 21,Home Office,West,Washington,Seattle,PRD-6243,Ultrabook 14,Technology,Laptops,1199.0,1,0.0,378.06
+ORD-2025297,2025-02-25,2025-02-27,CUST-048,Customer 48,Corporate,East,Pennsylvania,Philadelphia,PRD-9593,Wireless Mouse,Technology,Accessories,74.1,2,0.05,16.95
+ORD-2025298,2025-04-29,2025-05-03,CUST-041,Customer 41,Consumer,South,Georgia,Atlanta,PRD-7468,Smartphone Pro,Technology,Phones,559.2,1,0.2,101.35
+ORD-2025299,2025-08-19,2025-08-24,CUST-028,Customer 28,Consumer,East,New York,New York,PRD-8625,Ergonomic Chair,Furniture,Chairs,837.6,3,0.2,189.3
+ORD-2025300,2025-10-23,2025-10-24,CUST-052,Customer 52,Home Office,Central,Texas,Austin,PRD-1134,Premium Paper Pack,Office Supplies,Paper,43.2,2,0.1,4.59
+ORD-2025301,2025-09-08,2025-09-13,CUST-041,Customer 41,Corporate,South,North Carolina,Charlotte,PRD-9345,Oak Shelf,Furniture,Bookcases,642.6,4,0.15,55.44
+ORD-2025302,2025-08-23,2025-08-28,CUST-012,Customer 12,Corporate,Central,Texas,Dallas,PRD-3868,Desk Organizer,Office Supplies,Storage,160.0,5,0.0,43.93
+ORD-2025303,2025-03-02,2025-03-04,CUST-020,Customer 20,Home Office,Central,Texas,Dallas,PRD-7468,Smartphone Pro,Technology,Phones,1188.3,2,0.15,177.47
+ORD-2025304,2025-03-12,2025-03-17,CUST-025,Customer 25,Consumer,South,North Carolina,Charlotte,PRD-8625,Ergonomic Chair,Furniture,Chairs,1396.0,5,0.2,350.96
+ORD-2025305,2025-10-12,2025-10-14,CUST-032,Customer 32,Corporate,East,Massachusetts,Boston,PRD-8625,Ergonomic Chair,Furniture,Chairs,1186.6,4,0.15,85.83
+ORD-2025306,2025-01-05,2025-01-09,CUST-009,Customer 9,Corporate,South,Georgia,Atlanta,PRD-6243,Ultrabook 14,Technology,Laptops,6474.6,6,0.1,1136.91
+ORD-2025307,2025-09-08,2025-09-10,CUST-006,Customer 6,Corporate,East,Massachusetts,Boston,PRD-1134,Premium Paper Pack,Office Supplies,Paper,22.8,1,0.05,3.46
+ORD-2025308,2025-03-28,2025-04-01,CUST-037,Customer 37,Corporate,West,Washington,Seattle,PRD-6633,Heavy Binder Set,Office Supplies,Binders,17.1,1,0.05,4.76
+ORD-2025309,2025-10-05,2025-10-06,CUST-049,Customer 49,Consumer,East,Massachusetts,Boston,PRD-6633,Heavy Binder Set,Office Supplies,Binders,14.4,1,0.2,3.33
+ORD-2025310,2025-06-02,2025-06-03,CUST-029,Customer 29,Home Office,West,California,Los Angeles,PRD-5269,Standing Desk,Furniture,Tables,549.0,1,0.0,92.38
+ORD-2025311,2025-10-29,2025-11-01,CUST-046,Customer 46,Consumer,South,Florida,Miami,PRD-3868,Desk Organizer,Office Supplies,Storage,160.0,5,0.0,48.08
+ORD-2025312,2025-01-31,2025-02-05,CUST-023,Customer 23,Corporate,East,Massachusetts,Boston,PRD-6633,Heavy Binder Set,Office Supplies,Binders,102.6,6,0.05,17.09
+ORD-2025313,2025-09-21,2025-09-22,CUST-009,Customer 9,Consumer,Central,Texas,Dallas,PRD-8625,Ergonomic Chair,Furniture,Chairs,558.4,2,0.2,133.57
+ORD-2025314,2025-03-16,2025-03-19,CUST-054,Customer 54,Home Office,South,Georgia,Atlanta,PRD-9593,Wireless Mouse,Technology,Accessories,66.3,2,0.15,13.62
+ORD-2025315,2025-08-01,2025-08-05,CUST-029,Customer 29,Corporate,West,California,Los Angeles,PRD-9593,Wireless Mouse,Technology,Accessories,156.0,5,0.2,16.22
+ORD-2025316,2025-08-21,2025-08-25,CUST-021,Customer 21,Corporate,West,Washington,Seattle,PRD-1134,Premium Paper Pack,Office Supplies,Paper,76.8,4,0.2,14.8
+ORD-2025317,2025-02-02,2025-02-07,CUST-026,Customer 26,Corporate,East,Massachusetts,Boston,PRD-6243,Ultrabook 14,Technology,Laptops,3417.15,3,0.05,992.75
+ORD-2025318,2025-10-08,2025-10-13,CUST-009,Customer 9,Corporate,Central,Texas,Dallas,PRD-6633,Heavy Binder Set,Office Supplies,Binders,18.0,1,0.0,2.57
+ORD-2025319,2025-01-09,2025-01-10,CUST-011,Customer 11,Home Office,West,California,Los Angeles,PRD-5269,Standing Desk,Furniture,Tables,878.4,2,0.2,218.87
+ORD-2025320,2025-06-04,2025-06-06,CUST-018,Customer 18,Home Office,Central,Texas,Austin,PRD-9593,Wireless Mouse,Technology,Accessories,37.05,1,0.05,9.37
+ORD-2025321,2025-03-26,2025-03-27,CUST-026,Customer 26,Consumer,East,Massachusetts,Boston,PRD-6633,Heavy Binder Set,Office Supplies,Binders,108.0,6,0.0,30.44
+ORD-2025322,2025-04-20,2025-04-24,CUST-005,Customer 5,Home Office,East,Pennsylvania,Philadelphia,PRD-9593,Wireless Mouse,Technology,Accessories,210.6,6,0.1,17.3
+ORD-2025323,2025-06-25,2025-06-26,CUST-028,Customer 28,Consumer,South,Florida,Miami,PRD-1134,Premium Paper Pack,Office Supplies,Paper,43.2,2,0.1,4.34
+ORD-2025324,2025-02-22,2025-02-25,CUST-024,Customer 24,Home Office,South,Florida,Miami,PRD-8625,Ergonomic Chair,Furniture,Chairs,1675.2,6,0.2,122.05
+ORD-2025325,2025-10-16,2025-10-17,CUST-040,Customer 40,Consumer,South,Georgia,Atlanta,PRD-1134,Premium Paper Pack,Office Supplies,Paper,144.0,6,0.0,38.08
+ORD-2025326,2025-07-30,2025-08-04,CUST-044,Customer 44,Corporate,West,California,San Francisco,PRD-8625,Ergonomic Chair,Furniture,Chairs,698.0,2,0.0,178.41
+ORD-2025327,2025-06-29,2025-07-03,CUST-021,Customer 21,Home Office,Central,Texas,Dallas,PRD-7468,Smartphone Pro,Technology,Phones,699.0,1,0.0,172.85
+ORD-2025328,2025-11-08,2025-11-11,CUST-050,Customer 50,Home Office,Central,Illinois,Chicago,PRD-1134,Premium Paper Pack,Office Supplies,Paper,102.0,5,0.15,18.07
+ORD-2025329,2025-07-20,2025-07-23,CUST-042,Customer 42,Home Office,South,Georgia,Atlanta,PRD-7468,Smartphone Pro,Technology,Phones,699.0,1,0.0,164.2
+ORD-2025330,2025-02-06,2025-02-11,CUST-001,Customer 1,Home Office,East,Massachusetts,Boston,PRD-5269,Standing Desk,Furniture,Tables,2470.5,5,0.1,405.27
+ORD-2025331,2025-03-30,2025-04-03,CUST-050,Customer 50,Consumer,West,California,San Francisco,PRD-7468,Smartphone Pro,Technology,Phones,2097.0,3,0.0,270.85
+ORD-2025332,2025-07-23,2025-07-28,CUST-019,Customer 19,Home Office,South,Georgia,Atlanta,PRD-3868,Desk Organizer,Office Supplies,Storage,172.8,6,0.1,17.1
+ORD-2025333,2025-10-03,2025-10-08,CUST-010,Customer 10,Consumer,Central,Illinois,Chicago,PRD-8625,Ergonomic Chair,Furniture,Chairs,1745.0,5,0.0,600.44
+ORD-2025334,2025-10-02,2025-10-05,CUST-026,Customer 26,Consumer,West,California,Los Angeles,PRD-3868,Desk Organizer,Office Supplies,Storage,172.8,6,0.1,42.84
+ORD-2025335,2025-01-30,2025-02-01,CUST-006,Customer 6,Home Office,South,North Carolina,Charlotte,PRD-8625,Ergonomic Chair,Furniture,Chairs,1745.0,5,0.0,333.53
+ORD-2025336,2025-12-03,2025-12-05,CUST-008,Customer 8,Corporate,East,Pennsylvania,Philadelphia,PRD-9593,Wireless Mouse,Technology,Accessories,39.0,1,0.0,9.13
+ORD-2025337,2025-09-25,2025-09-30,CUST-051,Customer 51,Corporate,East,Massachusetts,Boston,PRD-6633,Heavy Binder Set,Office Supplies,Binders,28.8,2,0.2,6.33
+ORD-2025338,2025-03-02,2025-03-03,CUST-022,Customer 22,Corporate,West,California,Los Angeles,PRD-5269,Standing Desk,Furniture,Tables,2799.9,6,0.15,572.11
+ORD-2025339,2025-08-22,2025-08-27,CUST-024,Customer 24,Home Office,East,Massachusetts,Boston,PRD-6243,Ultrabook 14,Technology,Laptops,2278.1,2,0.05,633.01
+ORD-2025340,2025-12-12,2025-12-13,CUST-015,Customer 15,Corporate,West,California,San Francisco,PRD-3868,Desk Organizer,Office Supplies,Storage,32.0,1,0.0,4.18
+ORD-2025341,2025-07-16,2025-07-18,CUST-012,Customer 12,Home Office,South,Florida,Miami,PRD-9593,Wireless Mouse,Technology,Accessories,117.0,3,0.0,25.24
+ORD-2025342,2025-06-13,2025-06-16,CUST-053,Customer 53,Consumer,Central,Illinois,Chicago,PRD-9593,Wireless Mouse,Technology,Accessories,156.0,5,0.2,38.6
+ORD-2025343,2025-04-25,2025-04-30,CUST-003,Customer 3,Corporate,South,Georgia,Atlanta,PRD-8625,Ergonomic Chair,Furniture,Chairs,994.65,3,0.05,119.23
+ORD-2025344,2025-01-05,2025-01-08,CUST-013,Customer 13,Home Office,Central,Texas,Dallas,PRD-9345,Oak Shelf,Furniture,Bookcases,945.0,5,0.0,214.23
+ORD-2025345,2025-09-10,2025-09-12,CUST-047,Customer 47,Corporate,East,New York,New York,PRD-1134,Premium Paper Pack,Office Supplies,Paper,96.0,4,0.0,16.66
+ORD-2025346,2025-11-22,2025-11-23,CUST-022,Customer 22,Home Office,South,North Carolina,Charlotte,PRD-9593,Wireless Mouse,Technology,Accessories,222.3,6,0.05,27.54
+ORD-2025347,2025-05-02,2025-05-06,CUST-032,Customer 32,Home Office,Central,Illinois,Chicago,PRD-7468,Smartphone Pro,Technology,Phones,699.0,1,0.0,228.14
+ORD-2025348,2025-07-31,2025-08-03,CUST-030,Customer 30,Consumer,West,Washington,Seattle,PRD-1134,Premium Paper Pack,Office Supplies,Paper,38.4,2,0.2,8.78
+ORD-2025349,2025-10-31,2025-11-05,CUST-004,Customer 4,Corporate,East,New York,New York,PRD-9345,Oak Shelf,Furniture,Bookcases,538.65,3,0.05,159.28
+ORD-2025350,2025-12-25,2025-12-28,CUST-021,Customer 21,Home Office,East,New York,New York,PRD-5269,Standing Desk,Furniture,Tables,1098.0,2,0.0,328.73
+ORD-2025351,2025-02-25,2025-02-27,CUST-007,Customer 7,Consumer,South,Georgia,Atlanta,PRD-6243,Ultrabook 14,Technology,Laptops,4796.0,4,0.0,1166.69
+ORD-2025352,2025-08-20,2025-08-23,CUST-030,Customer 30,Home Office,West,California,San Francisco,PRD-8625,Ergonomic Chair,Furniture,Chairs,1989.3,6,0.05,577.03
+ORD-2025353,2025-11-05,2025-11-06,CUST-014,Customer 14,Consumer,West,Washington,Seattle,PRD-8625,Ergonomic Chair,Furniture,Chairs,663.1,2,0.05,126.74
+ORD-2025354,2025-12-13,2025-12-16,CUST-017,Customer 17,Consumer,South,Georgia,Atlanta,PRD-7468,Smartphone Pro,Technology,Phones,2796.0,5,0.2,465.61
+ORD-2025355,2025-08-25,2025-08-26,CUST-052,Customer 52,Corporate,West,California,San Francisco,PRD-7468,Smartphone Pro,Technology,Phones,1398.0,2,0.0,231.47
+ORD-2025356,2025-07-10,2025-07-11,CUST-038,Customer 38,Corporate,West,California,San Francisco,PRD-6633,Heavy Binder Set,Office Supplies,Binders,18.0,1,0.0,5.9
+ORD-2025357,2025-03-07,2025-03-08,CUST-054,Customer 54,Corporate,West,California,Los Angeles,PRD-8625,Ergonomic Chair,Furniture,Chairs,349.0,1,0.0,116.06
+ORD-2025358,2025-07-22,2025-07-26,CUST-002,Customer 2,Corporate,South,Florida,Miami,PRD-9345,Oak Shelf,Furniture,Bookcases,567.0,3,0.0,186.49
+ORD-2025359,2025-05-24,2025-05-28,CUST-010,Customer 10,Home Office,East,Pennsylvania,Philadelphia,PRD-9593,Wireless Mouse,Technology,Accessories,105.3,3,0.1,18.4
+ORD-2025360,2025-09-03,2025-09-04,CUST-006,Customer 6,Home Office,East,Massachusetts,Boston,PRD-5269,Standing Desk,Furniture,Tables,878.4,2,0.2,213.86
