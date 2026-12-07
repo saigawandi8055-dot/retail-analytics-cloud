@@ -19,6 +19,11 @@ from app.services.storage import sanitize_csv_cell, validate_magic_bytes  # noqa
 
 @pytest.fixture(scope="module")
 def client():
+    db_file = Path("./test_retail_analytics.db")
+    if db_file.exists():
+        db_file.unlink()
+    from app.core.database import Base, engine
+    Base.metadata.create_all(bind=engine)
     with TestClient(app) as c:
         yield c
 
@@ -114,7 +119,7 @@ def test_guest_workflow_end_to_end(client):
     )
     assert r_gen.status_code == 200
     assert r_gen.json()["used_dataset_context"] is False
-    assert r_gen.json()["mode"] in ("gemini", "general_ai_unavailable")
+    assert r_gen.json()["mode"] in ("gemini", "no_provider_configured", "provider_unavailable")
 
     r = client.post(
         "/api/assistant/chat",
@@ -136,8 +141,10 @@ def test_guest_workflow_end_to_end(client):
 
 
 def test_workspace_isolation(client):
+    import uuid
+    suffix = uuid.uuid4().hex[:8]
     r1 = client.post("/api/auth/register", json={
-        "email": "user1@example.com",
+        "email": f"user1_{suffix}@example.com",
         "password": "Password123!",
         "full_name": "User One",
     })
@@ -145,7 +152,7 @@ def test_workspace_isolation(client):
     t1 = r1.json()["access_token"]
 
     r2 = client.post("/api/auth/register", json={
-        "email": "user2@example.com",
+        "email": f"user2_{suffix}@example.com",
         "password": "Password123!",
         "full_name": "User Two",
     })

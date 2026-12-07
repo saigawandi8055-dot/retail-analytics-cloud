@@ -97,3 +97,20 @@ def test_all_providers_fail_reports_unavailable(monkeypatch):
     assert res["mode"] == "provider_unavailable"
     assert res["general_ai_available"] is False
     assert "timed out" in res["answer"]
+
+
+def test_ai_usage_limit_enforced(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    monkeypatch.setattr(settings, "AI_GUEST_MAX_MESSAGES_PER_HOUR", 2)
+    gemini = FakeProvider("gemini", True, ProviderResult(ok=True, provider="gemini", model="gemini-2.0-flash", text="OK"))
+    monkeypatch.setattr(ai_assistant, "get_provider_chain", lambda: [gemini])
+
+    with TestClient(app) as client:
+        guest = client.post("/api/auth/guest").json()
+        headers = {"Authorization": f"Bearer {guest['access_token']}"}
+        assert client.post("/api/assistant/chat", headers=headers, json={"question": "Hi 1"}).status_code == 200
+        assert client.post("/api/assistant/chat", headers=headers, json={"question": "Hi 2"}).status_code == 200
+        r3 = client.post("/api/assistant/chat", headers=headers, json={"question": "Hi 3"})
+        assert r3.status_code == 429
