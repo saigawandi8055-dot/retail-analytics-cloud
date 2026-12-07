@@ -27,20 +27,32 @@ retail-analytics-cloud/
 
 ## Quick Start (Local Development)
 
-### Backend
-```bash
+### Backend (FastAPI)
+```powershell
 cd backend
-python -m venv .venv
-.venv\Scripts\activate  # Windows
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
+Run backend tests:
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m pytest -v
+```
+> **Windows Note:** If Windows Smart App Control / Application Control blocks `.pyd` C-extensions (`pandas`, `sqlalchemy`), run the backend via WSL2 or Docker instead:
+> ```bash
+> docker build -t retail-analytics-api ./backend
+> docker run -p 8000:8000 retail-analytics-api
+> ```
 
-### Frontend
-```bash
+### Frontend (Next.js)
+```powershell
 cd frontend
-npm install
 npm run dev
+```
+Production build & start:
+```powershell
+cd frontend
+npm run build
+npm run start
 ```
 
 Open `http://localhost:3000`.
