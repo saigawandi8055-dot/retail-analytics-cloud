@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.api.datasets import _get_col_map, _get_dataset_or_404, _load_active_df
 from app.api.deps import AuthContext, get_current_context
+from app.core.config import settings
 from app.core.database import get_db
 from app.models.db_models import AIConversation, AIMessage
 from app.services.ai_assistant import generate_assistant_response
@@ -13,9 +14,17 @@ router = APIRouter(prefix="/api/assistant", tags=["AI Assistant"])
 
 
 class ChatRequest(BaseModel):
-    dataset_id: str
-    question: str = Field(min_length=2, max_length=1000)
+    dataset_id: Optional[str] = None
+    question: str = Field(min_length=1, max_length=4000)
     conversation_id: Optional[str] = None
+
+
+@router.get("/status")
+def assistant_status():
+    return {
+        "general_ai_available": bool(settings.GEMINI_API_KEY),
+        "model": settings.GEMINI_MODEL if settings.GEMINI_API_KEY else None,
+    }
 
 
 @router.post("/chat")
@@ -24,11 +33,18 @@ async def chat_with_assistant(
     ctx: AuthContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):
-    ds = _get_dataset_or_404(req.dataset_id, ctx.workspace.id, db)
-    df = _load_active_df(ds)
-    col_map = _get_col_map(ds)
+    df = None
+    col_map = None
+    ds_id = None
+
+    if req.dataset_id:
+        ds = _get_dataset_or_404(req.dataset_id, ctx.workspace.id, db)
+        df = _load_active_df(ds)
+        col_map = _get_col_map(ds)
+        ds_id = ds.id
 
     conv: Optional[AIConversation] = None
+    history = []
     if req.conversation_id:
         conv = (
             db.query(AIConversation)
@@ -38,25 +54,32 @@ async def chat_with_assistant(
             )
             .first()
         )
+        if conv:
+            history = [{"role": m.role, "content": m.content} for m in conv.messages]
+
     if not conv:
         conv = AIConversation(
             workspace_id=ctx.workspace.id,
-            dataset_id=ds.id,
+            dataset_id=ds_id,
             title=req.question[:80],
         )
         db.add(conv)
         db.flush()
 
+    result = await generate_assistant_response(req.question, df=df, col_map=col_map, history=history)
+
     db.add(AIMessage(conversation_id=conv.id, role="user", content=req.question))
-
-    result = await generate_assistant_response(req.question, df, col_map)
-
     db.add(
         AIMessage(
             conversation_id=conv.id,
             role="assistant",
             content=result["answer"],
-            metadata_json={"mode": result["mode"], "follow_up_questions": result["follow_up_questions"]},
+            metadata_json={
+                "mode": result["mode"],
+                "general_ai_available": result["general_ai_available"],
+                "used_dataset_context": result["used_dataset_context"],
+                "follow_up_questions": result["follow_up_questions"],
+            },
         )
     )
     db.commit()
@@ -65,6 +88,8 @@ async def chat_with_assistant(
         "conversation_id": conv.id,
         "answer": result["answer"],
         "mode": result["mode"],
+        "general_ai_available": result["general_ai_available"],
+        "used_dataset_context": result["used_dataset_context"],
         "follow_up_questions": result["follow_up_questions"],
     }
 

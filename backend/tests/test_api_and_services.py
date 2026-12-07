@@ -106,13 +106,23 @@ def test_guest_workflow_end_to_end(client):
     r = client.post(f"/api/ml/{ds_id}/forecast?granularity=monthly&horizon_days=30", headers=headers)
     assert r.status_code == 200
 
-    # 8. AI Assistant Fallback
+    # 8. AI Assistant: general question without dataset & dataset question with dataset
+    r_gen = client.post(
+        "/api/assistant/chat",
+        headers=headers,
+        json={"question": "Explain what K-Means clustering is."},
+    )
+    assert r_gen.status_code == 200
+    assert r_gen.json()["used_dataset_context"] is False
+    assert r_gen.json()["mode"] in ("gemini", "general_ai_unavailable")
+
     r = client.post(
         "/api/assistant/chat",
         headers=headers,
         json={"dataset_id": ds_id, "question": "Which category generates the highest revenue?"},
     )
     assert r.status_code == 200
+    assert r.json()["used_dataset_context"] is True
     assert "Technology" in r.json()["answer"] or "Furniture" in r.json()["answer"]
 
     # 9. PDF & Excel Reports
