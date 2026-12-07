@@ -1,9 +1,9 @@
 import json
 import re
 from typing import Any, Dict, List, Optional
-import httpx
 import pandas as pd
 from app.core.config import settings
+from app.services.ai_providers import get_provider_chain
 from app.services.analytics import (
     compute_customer_analytics,
     compute_overview_kpis,
@@ -47,7 +47,11 @@ def build_verified_context(df: pd.DataFrame, col_map: Dict[str, str]) -> Dict[st
     }
 
 
-def _deterministic_dataset_answer(question: str, ctx: Dict[str, Any]) -> Dict[str, Any]:
+def _deterministic_dataset_answer(
+    question: str,
+    ctx: Dict[str, Any],
+    notice: str,
+) -> Dict[str, Any]:
     q = question.lower()
     kpis = ctx["kpis"]
     cats = ctx["top_categories"]
@@ -147,13 +151,11 @@ def _deterministic_dataset_answer(question: str, ctx: Dict[str, Any]) -> Dict[st
         if regs:
             answer_parts.append(f"Leading region: **{regs[0]['name']}** (${regs[0]['revenue']:,.2f}).")
 
-    notice = (
-        "*Note: General AI mode is unavailable because `GEMINI_API_KEY` is not configured. "
-        "Showing verified results from the deterministic dataset analytics engine.*"
-    )
     return {
-        "answer": "\n\n".join(answer_parts) + f"\n\n{notice}",
+        "answer": "\n\n".join(answer_parts) + f"\n\n*{notice}*",
         "mode": "dataset_deterministic_fallback",
+        "provider": None,
+        "fallback_used": False,
         "general_ai_available": False,
         "used_dataset_context": True,
         "follow_up_questions": follow_ups,
@@ -176,7 +178,7 @@ async def generate_assistant_response(
     system_instruction = (
         "You are a helpful, knowledgeable, general-purpose AI assistant inside Retail Analytics Cloud "
         "(similar to Google Gemini or ChatGPT). You can answer any general knowledge, programming, "
-        "science, math, writing, planning, or business question clearly and accurately.\n"
+        "science, math, writing, brainstorming, business advice, or normal conversational question clearly and accurately.\n"
     )
     if ctx is not None:
         system_instruction += (
@@ -186,81 +188,83 @@ async def generate_assistant_response(
             f"VERIFIED DATASET CONTEXT:\n{json.dumps(ctx, default=str)}"
         )
 
-    # Primary LLM: Google Gemini API
-    if settings.GEMINI_API_KEY:
-        try:
-            contents: List[Dict[str, Any]] = []
-            if history:
-                for msg in history[-12:]:
-                    role = "model" if msg["role"] == "assistant" else "user"
-                    contents.append({"role": role, "parts": [{"text": msg["content"]}]})
-            contents.append({"role": "user", "parts": [{"text": question}]})
+    messages = (history[-12:] if history else []) + [{"role": "user", "content": question}]
 
-            url = (
-                f"https://generativelanguage.googleapis.com/v1beta/models/"
-                f"{settings.GEMINI_MODEL}:generateContent?key={settings.GEMINI_API_KEY}"
+    chain = get_provider_chain()
+    configured_providers = [p for p in chain if p.is_configured()]
+
+    if not configured_providers:
+        missing_msg = (
+            "No AI provider API key is configured. Set `GEMINI_API_KEY` (primary) and/or "
+            "`GROQ_API_KEY` (secondary fallback) in `backend/.env`, then restart the backend."
+        )
+        if use_dataset and ctx is not None:
+            return _deterministic_dataset_answer(
+                question,
+                ctx,
+                f"General AI mode is unavailable: {missing_msg} Showing verified deterministic dataset analytics.",
             )
-            payload: Dict[str, Any] = {
-                "system_instruction": {"parts": [{"text": system_instruction}]},
-                "contents": contents,
-            }
-            async with httpx.AsyncClient(timeout=30.0) as client:
-                resp = await client.post(url, json=payload)
-                if resp.status_code == 200:
-                    data = resp.json()
-                    candidates = data.get("candidates", [])
-                    if candidates:
-                        parts = candidates[0].get("content", {}).get("parts", [])
-                        text = "".join(p.get("text", "") for p in parts).strip()
-                        if text:
-                            return {
-                                "answer": text,
-                                "mode": "gemini",
-                                "general_ai_available": True,
-                                "used_dataset_context": use_dataset,
-                                "follow_up_questions": (
-                                    [
-                                        "Which category has the highest profit margin?",
-                                        "Which customer segments are at risk?",
-                                    ]
-                                    if use_dataset
-                                    else []
-                                ),
-                            }
-        except Exception as exc:
-            gemini_error = str(exc)
-        else:
-            gemini_error = "Gemini API returned an unexpected response."
-    else:
-        gemini_error = "GEMINI_API_KEY is not configured."
+        return {
+            "answer": f"**General AI mode is unavailable.**\n\n{missing_msg}",
+            "mode": "no_provider_configured",
+            "provider": None,
+            "fallback_used": False,
+            "general_ai_available": False,
+            "used_dataset_context": False,
+            "follow_up_questions": (
+                [
+                    "Which category generates the highest revenue?",
+                    "Which region has the highest profit?",
+                ]
+                if has_dataset
+                else []
+            ),
+        }
 
-    # Gemini is unavailable: do NOT pretend the deterministic engine is a general AI
+    errors: List[str] = []
+    for idx, provider in enumerate(configured_providers):
+        res = await provider.generate(
+            system_instruction=system_instruction,
+            messages=messages,
+            timeout=settings.AI_TIMEOUT_SECONDS,
+        )
+        if res.ok:
+            return {
+                "answer": res.text,
+                "mode": res.provider,
+                "provider": res.provider,
+                "model": res.model,
+                "fallback_used": idx > 0,
+                "general_ai_available": True,
+                "used_dataset_context": use_dataset,
+                "follow_up_questions": (
+                    [
+                        "Which category has the highest profit margin?",
+                        "Which customer segments are at risk?",
+                    ]
+                    if use_dataset
+                    else []
+                ),
+            }
+        errors.append(res.error)
+
+    error_summary = "; ".join(errors)
     if use_dataset and ctx is not None:
-        fallback = _deterministic_dataset_answer(question, ctx)
-        return fallback
+        return _deterministic_dataset_answer(
+            question,
+            ctx,
+            f"Configured AI providers are currently unavailable ({error_summary}). Showing verified deterministic dataset analytics.",
+        )
 
     return {
         "answer": (
-            f"**General AI mode is currently unavailable** ({gemini_error}).\n\n"
-            "To enable full general-purpose conversational AI, set `GEMINI_API_KEY` in the backend `.env` file "
-            "and restart the backend.\n\n"
-            + (
-                "You currently have a dataset selected—you can still ask dataset-specific questions "
-                "(e.g., *\"Which category generates the highest revenue?\"* or *\"Which customers are at risk?\"*) "
-                "using the deterministic dataset analytics engine."
-                if has_dataset
-                else "If you upload and select a retail dataset, you can also run deterministic dataset analytics."
-            )
+            f"**AI providers are currently unavailable** ({error_summary}).\n\n"
+            "Please wait a moment and try again, or verify your provider keys and quotas in `backend/.env`."
         ),
-        "mode": "general_ai_unavailable",
+        "mode": "provider_unavailable",
+        "provider": None,
+        "fallback_used": False,
         "general_ai_available": False,
         "used_dataset_context": False,
-        "follow_up_questions": (
-            [
-                "Which category generates the highest revenue?",
-                "Which region has the highest profit?",
-            ]
-            if has_dataset
-            else []
-        ),
+        "follow_up_questions": [],
     }

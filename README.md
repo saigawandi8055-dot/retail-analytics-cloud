@@ -56,3 +56,24 @@ npm run start
 ```
 
 Open `http://localhost:3000`.
+
+## AI Assistant Configuration (`backend/.env`)
+
+The AI Assistant uses a **provider-independent architecture** with **Google Gemini** as the primary provider and **Groq** as the automatic secondary fallback when Gemini hits rate/quota limits, times out, or is unavailable. All API keys remain strictly on the backend.
+
+Add to `backend/.env`:
+```env
+AI_PRIMARY_PROVIDER=gemini
+AI_SECONDARY_PROVIDER=groq
+AI_TIMEOUT_SECONDS=25
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.0-flash
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=llama-3.3-70b-versatile
+AI_GUEST_MAX_MESSAGES_PER_HOUR=30
+AI_REGISTERED_MAX_MESSAGES_PER_HOUR=200
+```
+
+### Development Free-Tier vs. Production API Costs
+- **Development Free Tier**: Gemini AI Studio and Groq free tiers impose strict requests-per-minute (RPM), tokens-per-minute (TPM), and daily request (RPD) caps. When a free-tier quota is reached, the backend automatically falls back to the secondary provider.
+- **Production Paid Tier**: For multi-user production deployments, upgrade to pay-as-you-go billing on Google AI Studio / Vertex AI and Groq (billed per input/output million tokens) and tune `AI_GUEST_MAX_MESSAGES_PER_HOUR` / `AI_REGISTERED_MAX_MESSAGES_PER_HOUR` to control spend.

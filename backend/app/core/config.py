@@ -2,10 +2,12 @@ from pathlib import Path
 from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(str(BACKEND_DIR / ".env"), ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -30,14 +32,22 @@ class Settings(BaseSettings):
     SUPABASE_JWT_SECRET: str = ""
     SUPABASE_STORAGE_BUCKET: str = "datasets"
 
-    # Optional AI credentials
-    AI_PROVIDER: str = "openai"
-    OPENAI_API_KEY: str = ""
-    OPENAI_MODEL: str = "gpt-4o-mini"
+    # AI Assistant Providers (Server-side only — never expose to frontend)
+    AI_PRIMARY_PROVIDER: str = "gemini"
+    AI_SECONDARY_PROVIDER: str = "groq"
+    AI_TIMEOUT_SECONDS: float = 25.0
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-2.0-flash"
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    OPENAI_API_KEY: str = ""
+    OPENAI_MODEL: str = "gpt-4o-mini"
 
-    # Usage Limits (Application-level configurable defaults)
+    # AI Usage Limits (Per-workspace hourly caps)
+    AI_GUEST_MAX_MESSAGES_PER_HOUR: int = 30
+    AI_REGISTERED_MAX_MESSAGES_PER_HOUR: int = 200
+
+    # Dataset Usage Limits (Application-level configurable defaults)
     GUEST_MAX_FILE_SIZE_MB: int = 10
     GUEST_MAX_ROWS: int = 100000
     GUEST_MAX_DATASETS: int = 3

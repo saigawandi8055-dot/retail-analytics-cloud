@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Bot, Database, Plus, Send, Sparkles } from "lucide-react";
+import { AlertCircle, Bot, Database, Plus, Send, Sparkles } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import { apiFetch } from "@/lib/api";
 
@@ -23,19 +23,33 @@ export default function AIAssistantPage() {
   const [messages, setMessages] = useState<any[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [aiStatus, setAiStatus] = useState<{ general_ai_available: boolean; model: string | null } | null>(null);
+  const [errorBanner, setErrorBanner] = useState("");
+  const [aiStatus, setAiStatus] = useState<{
+    general_ai_available: boolean;
+    primary_provider: string | null;
+    configured_providers: string[];
+    usage?: { used_last_hour: number; limit_per_hour: number; remaining: number };
+  } | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  const refreshStatus = () => {
+    apiFetch("/api/assistant/status")
+      .then(setAiStatus)
+      .catch(() =>
+        setAiStatus({
+          general_ai_available: false,
+          primary_provider: null,
+          configured_providers: [],
+        })
+      );
+  };
 
   useEffect(() => {
     const id = localStorage.getItem("rac_active_dataset") || "";
     setDatasetId(id);
-    apiFetch("/api/assistant/status")
-      .then(setAiStatus)
-      .catch(() => setAiStatus({ general_ai_available: false, model: null }));
+    refreshStatus();
 
-    const handler = (e: any) => {
-      setDatasetId(e.detail);
-    };
+    const handler = (e: any) => setDatasetId(e.detail);
     window.addEventListener("rac-dataset-changed", handler);
     return () => window.removeEventListener("rac-dataset-changed", handler);
   }, []);
@@ -47,10 +61,12 @@ export default function AIAssistantPage() {
   const startNewChat = () => {
     setConversationId(null);
     setMessages([]);
+    setErrorBanner("");
   };
 
   const sendQuestion = async (q: string) => {
     if (!q.trim() || loading) return;
+    setErrorBanner("");
     setMessages((prev) => [...prev, { role: "user", content: q }]);
     setInput("");
     setLoading(true);
@@ -70,15 +86,15 @@ export default function AIAssistantPage() {
           role: "assistant",
           content: res.answer,
           mode: res.mode,
+          provider: res.provider,
+          fallbackUsed: res.fallback_used,
           usedDataset: res.used_dataset_context,
           followUps: res.follow_up_questions,
         },
       ]);
+      refreshStatus();
     } catch (err: any) {
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: `Error: ${err.message}` },
-      ]);
+      setErrorBanner(err.message || "Failed to reach AI Assistant.");
     } finally {
       setLoading(false);
     }
@@ -94,7 +110,7 @@ export default function AIAssistantPage() {
               General-purpose conversational AI with verified access to your active retail dataset.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {aiStatus && (
               <span
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
@@ -105,8 +121,13 @@ export default function AIAssistantPage() {
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 {aiStatus.general_ai_available
-                  ? `Gemini (${aiStatus.model})`
-                  : "General AI Unavailable (No Key)"}
+                  ? `AI Ready (${aiStatus.configured_providers.join(" → ")})`
+                  : "No AI Provider Configured"}
+              </span>
+            )}
+            {aiStatus?.usage && (
+              <span className="text-xs text-slate-500 px-2 py-1 rounded bg-white border border-slate-200">
+                {aiStatus.usage.remaining}/{aiStatus.usage.limit_per_hour} msgs left/hr
               </span>
             )}
             <button
@@ -117,6 +138,13 @@ export default function AIAssistantPage() {
             </button>
           </div>
         </div>
+
+        {errorBanner && (
+          <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-sm text-rose-700 flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{errorBanner}</span>
+          </div>
+        )}
 
         <div className="card-surface p-6 min-h-[460px] flex flex-col justify-between space-y-4">
           <div className="space-y-4 overflow-y-auto max-h-[500px] pr-1">
@@ -167,8 +195,13 @@ export default function AIAssistantPage() {
                 >
                   {m.content}
                   {m.mode && (
-                    <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-400">
-                      <span>Mode: {m.mode}</span>
+                    <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                      <span>Provider/Mode: {m.provider || m.mode}</span>
+                      {m.fallbackUsed && (
+                        <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 font-medium">
+                          Fallback Used
+                        </span>
+                      )}
                       {m.usedDataset && (
                         <span className="px-1.5 py-0.5 rounded bg-teal-50 text-[#168C83] font-medium">
                           Dataset Context Used
@@ -192,7 +225,7 @@ export default function AIAssistantPage() {
                 </div>
               ))
             )}
-            {loading && <div className="text-xs text-slate-500">Thinking...</div>}
+            {loading && <div className="text-xs text-slate-500">Generating response...</div>}
             <div ref={bottomRef} />
           </div>
 

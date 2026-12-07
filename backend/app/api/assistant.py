@@ -1,5 +1,6 @@
+from datetime import datetime, timedelta, timezone
 from typing import Optional
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -9,6 +10,7 @@ from app.core.config import settings
 from app.core.database import get_db
 from app.models.db_models import AIConversation, AIMessage
 from app.services.ai_assistant import generate_assistant_response
+from app.services.ai_providers import get_provider_chain
 
 router = APIRouter(prefix="/api/assistant", tags=["AI Assistant"])
 
@@ -20,10 +22,33 @@ class ChatRequest(BaseModel):
 
 
 @router.get("/status")
-def assistant_status():
+def assistant_status(ctx: AuthContext = Depends(get_current_context), db: Session = Depends(get_db)):
+    configured = [p.name for p in get_provider_chain() if p.is_configured()]
+    limit = (
+        settings.AI_GUEST_MAX_MESSAGES_PER_HOUR
+        if ctx.is_guest
+        else settings.AI_REGISTERED_MAX_MESSAGES_PER_HOUR
+    )
+    one_hour_ago = datetime.now(timezone.utc) - timedelta(hours=1)
+    used_last_hour = (
+        db.query(AIMessage)
+        .join(AIConversation, AIMessage.conversation_id == AIConversation.id)
+        .filter(
+            AIConversation.workspace_id == ctx.workspace.id,
+            AIMessage.role == "user",
+            AIMessage.created_at >= one_hour_ago,
+        )
+        .count()
+    )
     return {
-        "general_ai_available": bool(settings.GEMINI_API_KEY),
-        "model": settings.GEMINI_MODEL if settings.GEMINI_API_KEY else None,
+        "general_ai_available": len(configured) > 0,
+        "primary_provider": configured[0] if configured else None,
+        "configured_providers": configured,
+        "usage": {
+            "used_last_hour": used_last_hour,
+            "limit_per_hour": limit,
+            "remaining": max(0, limit - used_last_hour),
+        },
     }
 
 
@@ -33,6 +58,29 @@ async def chat_with_assistant(
     ctx: AuthContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):
+    # Enforce configurable per-workspace hourly AI usage limit
+    limit = (
+        settings.AI_GUEST_MAX_MESSAGES_PER_HOUR
+        if ctx.is_guest
+        else settings.AI_REGISTERED_MAX_MESSAGES_PER_HOUR
+    )
+    one_hour_ago = datetime.now(timezone.utc) - timedelta(hours=1)
+    used_last_hour = (
+        db.query(AIMessage)
+        .join(AIConversation, AIMessage.conversation_id == AIConversation.id)
+        .filter(
+            AIConversation.workspace_id == ctx.workspace.id,
+            AIMessage.role == "user",
+            AIMessage.created_at >= one_hour_ago,
+        )
+        .count()
+    )
+    if used_last_hour >= limit:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=f"AI usage limit reached ({limit} messages/hour for this workspace). Please wait before sending more messages.",
+        )
+
     df = None
     col_map = None
     ds_id = None
@@ -76,6 +124,8 @@ async def chat_with_assistant(
             content=result["answer"],
             metadata_json={
                 "mode": result["mode"],
+                "provider": result.get("provider"),
+                "fallback_used": result.get("fallback_used", False),
                 "general_ai_available": result["general_ai_available"],
                 "used_dataset_context": result["used_dataset_context"],
                 "follow_up_questions": result["follow_up_questions"],
@@ -88,6 +138,8 @@ async def chat_with_assistant(
         "conversation_id": conv.id,
         "answer": result["answer"],
         "mode": result["mode"],
+        "provider": result.get("provider"),
+        "fallback_used": result.get("fallback_used", False),
         "general_ai_available": result["general_ai_available"],
         "used_dataset_context": result["used_dataset_context"],
         "follow_up_questions": result["follow_up_questions"],
