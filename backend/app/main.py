@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 import time
 from collections import defaultdict
 from fastapi import FastAPI, Request, status
@@ -7,14 +8,23 @@ from fastapi.responses import JSONResponse
 from app.core.config import settings
 from app.core.database import Base, engine
 from app.api import analytics, assistant, auth, datasets, ml, reports, workspaces
+from app.services.ai_providers import close_async_client
 
 # Ensure tables exist in local SQLite/dev mode
 Base.metadata.create_all(bind=engine)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    await close_async_client()
+
 
 app = FastAPI(
     title=settings.APP_NAME,
     version="1.0.0",
     description="Multi-user cloud retail business intelligence, ML segmentation, forecasting & AI analytics API.",
+    lifespan=lifespan,
 )
 
 app.add_middleware(

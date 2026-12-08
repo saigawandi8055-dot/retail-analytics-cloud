@@ -59,7 +59,7 @@ Open `http://localhost:3000`.
 
 ## AI Assistant Configuration (`backend/.env`)
 
-The AI Assistant uses a **provider-independent architecture** with **Google Gemini** as the primary provider and **Groq** as the automatic secondary fallback when Gemini hits rate/quota limits, times out, or is unavailable. All API keys remain strictly on the backend.
+The AI Assistant uses a **provider-independent architecture** with **Google Gemini** as the primary provider, **Groq** as the automatic secondary fallback, and **OpenAI** as an optional provider. When the primary provider reaches its quota/rate limit, times out, or returns an error, the backend automatically falls back to the next configured provider. All API keys remain strictly on the backend.
 
 Add to `backend/.env`:
 ```env
@@ -67,12 +67,23 @@ AI_PRIMARY_PROVIDER=gemini
 AI_SECONDARY_PROVIDER=groq
 AI_TIMEOUT_SECONDS=25
 GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-2.0-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=llama-3.3-70b-versatile
+# Optional third provider:
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o-mini
 AI_GUEST_MAX_MESSAGES_PER_HOUR=30
 AI_REGISTERED_MAX_MESSAGES_PER_HOUR=200
 ```
+
+### How to Test the AI Assistant
+1. Start the backend (`uvicorn app.main:app --reload --port 8000`) and frontend (`npm run dev`).
+2. Open `http://localhost:3000/assistant`.
+3. Verify the status badge shows `Available: gemini (gemini-3.5-flash-lite)` (or `Fallback Active`, `Unavailable`, `Unconfigured` depending on configuration/network).
+4. Ask a general question (e.g., *"What is data analytics?"* or *"Write a Python program to sort a list"*); responses stream live over SSE (`POST /api/assistant/chat/stream`) using pooled HTTP connections with bounded retries on transient network errors.
+5. Upload `scripts/sample_retail_sales.csv`, then ask a dataset question (e.g., *"What is the total revenue?"*).
+6. **Offline Demo Mode**: Toggle **Offline Demo** in the AI Assistant header (or click **Use Offline Demo Mode** if live providers are unreachable) to use prepared general/coding demos and real local dataset calculations, clearly labeled `OFFLINE DEMO MODE`, with **Retry Live AI** to return to live mode.
 
 ### Development Free-Tier vs. Production API Costs
 - **Development Free Tier**: Gemini AI Studio and Groq free tiers impose strict requests-per-minute (RPM), tokens-per-minute (TPM), and daily request (RPD) caps. When a free-tier quota is reached, the backend automatically falls back to the secondary provider.

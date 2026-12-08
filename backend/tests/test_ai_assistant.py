@@ -114,3 +114,96 @@ def test_ai_usage_limit_enforced(monkeypatch):
         assert client.post("/api/assistant/chat", headers=headers, json={"question": "Hi 2"}).status_code == 200
         r3 = client.post("/api/assistant/chat", headers=headers, json={"question": "Hi 3"})
         assert r3.status_code == 429
+
+
+def test_gemini_retries_transient_network_errors(monkeypatch):
+    import httpx
+    from app.services import ai_providers
+
+    attempts = {"count": 0}
+
+    class MockResponse:
+        status_code = 200
+
+        def json(self):
+            return {
+                "candidates": [{"content": {"parts": [{"text": "Recovered after transient errors"}]}}]
+            }
+
+    class MockClient:
+        async def post(self, url, headers=None, json=None, timeout=None):
+            attempts["count"] += 1
+            if attempts["count"] == 1:
+                raise httpx.ConnectTimeout("connect timed out")
+            if attempts["count"] == 2:
+                raise httpx.RemoteProtocolError("Server disconnected without sending a response.")
+            return MockResponse()
+
+    monkeypatch.setattr(ai_providers, "get_async_client", lambda: MockClient())
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "test-key")
+
+    provider = ai_providers.GeminiProvider()
+    res = asyncio.run(provider.generate("System", [{"role": "user", "content": "Hello"}], timeout=5.0))
+    assert res.ok is True
+    assert res.text == "Recovered after transient errors"
+    assert attempts["count"] == 3
+
+
+def test_offline_demo_mode_general_and_dataset():
+    col_map = {
+        "Order Date": "order_date",
+        "Category": "category",
+        "Region": "region",
+        "Sales": "sales",
+        "Profit": "profit",
+        "Customer ID": "customer_id",
+    }
+    res_gen = asyncio.run(
+        ai_assistant.generate_assistant_response("Write a Python program to sort a list", demo_mode=True)
+    )
+    assert res_gen["mode"] == "offline_demo"
+    assert res_gen["demo_mode"] is True
+    assert "OFFLINE DEMO MODE" in res_gen["answer"]
+    assert "sorted(numbers)" in res_gen["answer"]
+
+    res_ds = asyncio.run(
+        ai_assistant.generate_assistant_response(
+            "What is the total revenue?",
+            df=_sample_df(),
+            col_map=col_map,
+            dataset_name="sample.csv",
+            demo_mode=True,
+        )
+    )
+    assert res_ds["mode"] == "offline_demo"
+    assert res_ds["used_dataset_context"] is True
+    assert "$1,400.00" in res_ds["answer"]
+    assert "OFFLINE DEMO MODE" in res_ds["answer"]
+
+
+def test_streaming_chat_endpoint(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    gemini = FakeProvider(
+        "gemini",
+        True,
+        ProviderResult(ok=True, provider="gemini", model="gemini-3.5-flash-lite", text="Streamed hello!"),
+    )
+    monkeypatch.setattr(ai_assistant, "get_provider_chain", lambda: [gemini])
+
+    with TestClient(app) as client:
+        guest = client.post("/api/auth/guest").json()
+        headers = {"Authorization": f"Bearer {guest['access_token']}"}
+        with client.stream(
+            "POST",
+            "/api/assistant/chat/stream",
+            headers=headers,
+            json={"question": "Say hello"},
+        ) as resp:
+            assert resp.status_code == 200
+            body = "".join(resp.iter_text())
+        assert "event: meta" in body
+        assert "event: chunk" in body
+        assert "Streamed hello!" in body
+        assert "event: done" in body

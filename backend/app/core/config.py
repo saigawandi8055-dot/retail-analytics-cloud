@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     AI_SECONDARY_PROVIDER: str = "groq"
     AI_TIMEOUT_SECONDS: float = 25.0
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-2.0-flash"
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     GROQ_API_KEY: str = ""
     GROQ_MODEL: str = "llama-3.3-70b-versatile"
     OPENAI_API_KEY: str = ""
