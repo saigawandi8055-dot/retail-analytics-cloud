@@ -2,6 +2,7 @@ import io
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 import pandas as pd
+from xml.sax.saxutils import escape
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import getSampleStyleSheet
@@ -84,7 +85,8 @@ def generate_pdf_report(
     elements = []
 
     elements.append(Paragraph("Retail Analytics Cloud — Executive Report", styles["Title"]))
-    elements.append(Paragraph(f"Dataset: <b>{dataset_name}</b> | Generated: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}", styles["Normal"]))
+    safe_dataset_name = escape(str(dataset_name))
+    elements.append(Paragraph(f"Dataset: <b>{safe_dataset_name}</b> | Generated: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}", styles["Normal"]))
     elements.append(Spacer(1, 12))
 
     # Executive Summary
@@ -176,7 +178,7 @@ def generate_pdf_report(
     ))
     if overview["limitations"]:
         for lim in overview["limitations"]:
-            elements.append(Paragraph(f"• {lim}", styles["Normal"]))
+            elements.append(Paragraph(f"• {escape(str(lim))}", styles["Normal"]))
 
     doc.build(elements)
     buf.seek(0)

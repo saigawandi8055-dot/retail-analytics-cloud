@@ -70,13 +70,32 @@ def get_current_context(
                 detail="Guest workspace has expired. Please start a new session or register.",
             )
 
+    # The signed token's guest claim must agree with the persisted workspace type.
+    # Guest tokens are also bound to their own workspace subject.
+    if is_guest != bool(workspace.is_guest):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Session type does not match this workspace.",
+        )
+
     user: Optional[Profile] = None
-    if not is_guest and subject:
+    if is_guest:
+        if subject != f"guest:{workspace.id}":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Invalid guest workspace session.",
+            )
+    elif subject:
         user = db.query(Profile).filter(Profile.id == subject).first()
         if not user or workspace.owner_id != user.id:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="You do not have access to this workspace.",
             )
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token missing user identity.",
+        )
 
     return AuthContext(workspace=workspace, user=user, is_guest=workspace.is_guest)

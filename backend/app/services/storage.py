@@ -141,17 +141,27 @@ def save_workspace_file(workspace_id: str, relative_name: str, data: bytes) -> s
     if settings.STORAGE_MODE.lower() == "supabase":
         _, bucket, _ = _supabase_config()
         key = f"{workspace_id}/{safe_name}"
-        previous_size = _remote_object_size(key)
-        if storage_usage_bytes() - previous_size + len(data) > settings.SUPABASE_STORAGE_MAX_BYTES:
-            raise HTTPException(
-                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
-                detail="Cloud storage quota reached (750 MB). Delete unused datasets or reports before uploading more files.",
+        # Serialize quota check + upload across backend workers on PostgreSQL.
+        # The transaction-scoped advisory lock is released automatically on exit.
+        from sqlalchemy import text
+        from app.core.database import engine
+
+        with engine.begin() as connection:
+            if connection.dialect.name == "postgresql":
+                connection.execute(text("SELECT pg_advisory_xact_lock(:lock_id)"), {"lock_id": 726184205})
+            previous_size = _remote_object_size(key)
+            used_bytes = storage_usage_bytes()
+            if used_bytes - previous_size + len(data) > settings.SUPABASE_STORAGE_MAX_BYTES:
+                limit_mb = settings.SUPABASE_STORAGE_MAX_BYTES / (1024 * 1024)
+                raise HTTPException(
+                    status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                    detail=f"Cloud storage quota reached ({limit_mb:.0f} MiB). Delete unused datasets or reports before uploading more files.",
+                )
+            _storage_request(
+                "POST", f"/object/{quote(bucket, safe='')}/{quote(key, safe='/')}",
+                content=data,
+                headers={"Content-Type": "application/octet-stream", "x-upsert": "true"},
             )
-        _storage_request(
-            "POST", f"/object/{quote(bucket, safe='')}/{quote(key, safe='/')}",
-            content=data,
-            headers={"Content-Type": "application/octet-stream", "x-upsert": "true"},
-        )
         return REMOTE_PREFIX + key
 
     ws_dir = settings.storage_dir / workspace_id
