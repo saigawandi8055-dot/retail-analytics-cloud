@@ -10,7 +10,7 @@ from fastapi import HTTPException, status
 
 from app.core.config import settings
 
-FORMULA_PREFIXES = ("=", "+", "-", "@", "\\t", "\\r")
+FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 REMOTE_PREFIX = "supabase://"
 
 
@@ -25,7 +25,7 @@ def validate_magic_bytes(filename: str, data: bytes) -> str:
     if not data:
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
     if ext == "xlsx":
-        if not data.startswith(b"PK\\x03\\x04"):
+        if not data.startswith(b"PK\x03\x04"):
             raise HTTPException(status_code=400, detail="Invalid XLSX file signature.")
         try:
             import io
@@ -40,9 +40,9 @@ def validate_magic_bytes(filename: str, data: bytes) -> str:
                         raise HTTPException(status_code=400, detail="Spreadsheets with external links are blocked for security.")
         except zipfile.BadZipFile:
             raise HTTPException(status_code=400, detail="Corrupted XLSX file.")
-    elif ext == "xls" and not data.startswith(b"\\xd0\\xcf\\x11\\xe0\\xa1\\xb1\\x1a\\xe1"):
+    elif ext == "xls" and not data.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
         raise HTTPException(status_code=400, detail="Invalid XLS file signature.")
-    elif ext == "csv" and b"\\x00" in data[:4096]:
+    elif ext == "csv" and b"\x00" in data[:4096]:
         raise HTTPException(status_code=400, detail="File appears to be binary, not a valid CSV.")
     return ext
 
