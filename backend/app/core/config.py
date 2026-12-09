@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import List
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -51,6 +52,15 @@ class Settings(BaseSettings):
     REGISTERED_MAX_FILE_SIZE_MB: int = 50
     REGISTERED_MAX_ROWS: int = 500000
     REGISTERED_MAX_DATASETS: int = 20
+
+    @model_validator(mode="after")
+    def validate_production_settings(self):
+        if self.APP_ENV.lower() == "production":
+            if self.SECRET_KEY == "dev-secret-key-change-in-production-32chars" or len(self.SECRET_KEY) < 32:
+                raise ValueError("Production requires a unique SECRET_KEY of at least 32 characters.")
+            if self.STORAGE_MODE.lower() == "supabase" and (not self.SUPABASE_URL or not self.SUPABASE_SERVICE_ROLE_KEY):
+                raise ValueError("Supabase storage requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.")
+        return self
 
     @property
     def cors_origins_list(self) -> List[str]:
