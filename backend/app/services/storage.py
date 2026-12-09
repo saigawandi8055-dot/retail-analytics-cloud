@@ -116,6 +116,19 @@ def _remote_usage_bytes() -> int:
     return total
 
 
+def _remote_object_size(key: str) -> int:
+    _, bucket, _ = _supabase_config()
+    parent, _, filename = key.rpartition("/")
+    response = _storage_request(
+        "POST", f"/object/list/{quote(bucket, safe='')}",
+        json={"prefix": parent, "limit": 1000, "offset": 0},
+    )
+    for entry in response.json():
+        if entry.get("name") == filename:
+            return int((entry.get("metadata") or {}).get("size") or 0)
+    return 0
+
+
 def storage_usage_bytes() -> int:
     if settings.STORAGE_MODE.lower() == "supabase":
         return _remote_usage_bytes()
@@ -127,12 +140,13 @@ def save_workspace_file(workspace_id: str, relative_name: str, data: bytes) -> s
     safe_name = os.path.basename(relative_name)
     if settings.STORAGE_MODE.lower() == "supabase":
         _, bucket, _ = _supabase_config()
-        if storage_usage_bytes() + len(data) > settings.SUPABASE_STORAGE_MAX_BYTES:
+        key = f"{workspace_id}/{safe_name}"
+        previous_size = _remote_object_size(key)
+        if storage_usage_bytes() - previous_size + len(data) > settings.SUPABASE_STORAGE_MAX_BYTES:
             raise HTTPException(
                 status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
                 detail="Cloud storage quota reached (750 MB). Delete unused datasets or reports before uploading more files.",
             )
-        key = f"{workspace_id}/{safe_name}"
         _storage_request(
             "POST", f"/object/{quote(bucket, safe='')}/{quote(key, safe='/')}",
             content=data,
