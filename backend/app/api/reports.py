@@ -1,4 +1,3 @@
-from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
 from sqlalchemy.orm import Session
@@ -8,7 +7,7 @@ from app.api.deps import AuthContext, get_current_context
 from app.core.database import get_db
 from app.models.db_models import ActivityLog, Report
 from app.services.reports import generate_csv_export, generate_excel_report, generate_pdf_report
-from app.services.storage import save_workspace_file
+from app.services.storage import read_workspace_file, save_workspace_file
 
 router = APIRouter(prefix="/api/reports", tags=["Reports"])
 
@@ -46,13 +45,11 @@ def generate_report(
 
     saved_path = save_workspace_file(ctx.workspace.id, f"report_{rep.id}.{report_format}", content)
     rep.storage_path = saved_path
-    db.add(
-        ActivityLog(
-            workspace_id=ctx.workspace.id,
-            action="report_generated",
-            details_json={"report_id": rep.id, "format": report_format, "dataset_id": ds.id},
-        )
-    )
+    db.add(ActivityLog(
+        workspace_id=ctx.workspace.id,
+        action="report_generated",
+        details_json={"report_id": rep.id, "format": report_format, "dataset_id": ds.id},
+    ))
     db.commit()
 
     return Response(
@@ -97,9 +94,9 @@ def download_saved_report(
         .filter(Report.id == report_id, Report.workspace_id == ctx.workspace.id)
         .first()
     )
-    if not rep or not Path(rep.storage_path).exists():
+    if not rep:
         raise HTTPException(status_code=404, detail="Report file not found.")
-    content = Path(rep.storage_path).read_bytes()
+    content = read_workspace_file(rep.storage_path)
     media_types = {
         "pdf": "application/pdf",
         "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
