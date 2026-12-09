@@ -102,13 +102,19 @@ async def upload_dataset(
             detail=f"Dataset limit reached ({max_datasets} datasets). Delete an existing dataset or upgrade.",
         )
 
-    raw_bytes = await file.read()
     max_mb = settings.GUEST_MAX_FILE_SIZE_MB if ctx.is_guest else settings.REGISTERED_MAX_FILE_SIZE_MB
-    if len(raw_bytes) > max_mb * 1024 * 1024:
-        raise HTTPException(
-            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
-            detail=f"File exceeds {max_mb} MB limit.",
-        )
+    max_bytes = max_mb * 1024 * 1024
+    chunks: list[bytes] = []
+    total_bytes = 0
+    while chunk := await file.read(1024 * 1024):
+        total_bytes += len(chunk)
+        if total_bytes > max_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                detail=f"File exceeds {max_mb} MB limit.",
+            )
+        chunks.append(chunk)
+    raw_bytes = b"".join(chunks)
 
     filename = file.filename or "dataset.csv"
     file_format = validate_magic_bytes(filename, raw_bytes)
