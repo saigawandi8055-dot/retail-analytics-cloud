@@ -6,7 +6,8 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.database import get_db
 from app.core.security import create_access_token, hash_password, verify_password
-from app.models.db_models import ActivityLog, Notification, Profile, Workspace
+from app.models.db_models import ActivityLog, Dataset, Notification, Profile, Report, Workspace
+from app.services.storage import delete_workspace_file
 from app.api.deps import AuthContext, get_current_context
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
@@ -200,10 +201,11 @@ def login(req: LoginRequest, db: Session = Depends(get_db)):
 
 @router.post("/forgot-password")
 def forgot_password(req: PasswordResetRequest):
-    # In production with Supabase Auth, this triggers Supabase's reset email.
-    return {
-        "message": "If an account exists for that email, password reset instructions have been queued."
-    }
+    # Do not claim an email was sent: no mail/reset-token provider is configured.
+    raise HTTPException(
+        status_code=status.HTTP_501_NOT_IMPLEMENTED,
+        detail="Password reset is not configured yet. Contact the application administrator.",
+    )
 
 
 @router.get("/me")
@@ -264,15 +266,38 @@ def update_me(
     }
 
 
+def _delete_workspace_storage(workspace_id: str, db: Session) -> None:
+    datasets = db.query(Dataset).filter(Dataset.workspace_id == workspace_id).all()
+    reports = db.query(Report).filter(Report.workspace_id == workspace_id).all()
+    paths = set()
+    for dataset in datasets:
+        if dataset.original_storage_path:
+            paths.add(dataset.original_storage_path)
+        if dataset.cleaned_storage_path:
+            paths.add(dataset.cleaned_storage_path)
+    for report in reports:
+        if report.storage_path:
+            paths.add(report.storage_path)
+    # Delete remote files before database rows; if storage fails, keep the account
+    # intact so the user can retry instead of silently orphaning their data.
+    for path in paths:
+        delete_workspace_file(path)
+
+
 @router.delete("/account")
 def delete_account(
     ctx: AuthContext = Depends(get_current_context),
     db: Session = Depends(get_db),
 ):
     if ctx.is_guest or not ctx.user:
+        _delete_workspace_storage(ctx.workspace.id, db)
         db.delete(ctx.workspace)
         db.commit()
-        return {"message": "Guest workspace deleted."}
+        return {"message": "Guest workspace and stored files deleted."}
+
+    workspaces = db.query(Workspace).filter(Workspace.owner_id == ctx.user.id).all()
+    for workspace in workspaces:
+        _delete_workspace_storage(workspace.id, db)
     db.delete(ctx.user)
     db.commit()
-    return {"message": "Account and all associated workspace data permanently deleted."}
+    return {"message": "Account, associated workspaces, and stored files permanently deleted."}
