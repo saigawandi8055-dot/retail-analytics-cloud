@@ -1,90 +1,253 @@
 # Retail Analytics Cloud
 
-A production-oriented, multi-user SaaS business intelligence, data quality, machine learning, and AI analytics platform for retail businesses.
+**End-to-end retail business intelligence and predictive analytics.**
 
-## Key Capabilities
-- **Guest & Registered Workspaces**: Immediate exploration in an isolated 24-hour guest workspace, or persistent private workspaces with Supabase Auth / JWT authentication.
-- **Data Ingestion & Mapping**: CSV, XLSX, and XLS upload with magic-byte validation, formula-injection protection, automatic confidence-based retail column mapping, and manual override.
-- **Data Quality & Cleaning**: Automated quality scoring, missing-value/duplicate/outlier/date/type detection, previewable cleaning operations, undo/restore, and original dataset preservation.
-- **Business Analytics**: Real-time KPIs, Sales, Product, Customer, and Regional analytics with interactive filters, drill-downs, and exports.
-- **Machine Learning**:
-  - **Customer Segmentation**: RFM calculation, StandardScaler, K-Means clustering with Elbow & Silhouette evaluation, and data-driven segment labeling.
-  - **Sales Forecasting**: Chronological train/test split (no data leakage), Baseline, Statsmodels (Exponential Smoothing / ARIMA), and XGBoost models with MAE, RMSE, and MAPE evaluation.
-- **AI Analytics Assistant**: Verified context retrieval from backend statistics; works with OpenAI/Gemini API keys or falls back gracefully to a deterministic analytical insights engine.
-- **Reporting & Exports**: Multi-sheet Excel workbooks, executive PDF reports, and CSV exports.
+[![Live Application](https://img.shields.io/badge/Live_Application-Explore_Workspace-168C83?style=for-the-badge)](https://retail-analytics-cloud.vercel.app/)
+[![Next.js](https://img.shields.io/badge/Next.js-15-171717?logo=nextdotjs&logoColor=white)](frontend/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white)](backend/)
 
-## Project Structure
+**[Live application](https://retail-analytics-cloud.vercel.app/) · [Launch workspace](https://retail-analytics-cloud.vercel.app/workspace) · [Sample dataset](scripts/sample_retail_sales.csv) · [Architecture](docs/ARCHITECTURE.md)**
+
+## Overview
+
+Retail Analytics Cloud transforms raw retail transaction data into actionable business insights. Instead of manually cleaning spreadsheets, preparing charts and running separate ML scripts, users can manage the entire analytical workflow from one web-based workspace.
+
+The platform combines dataset ingestion, data quality assessment, interactive business intelligence, customer segmentation, sales forecasting, an AI analytics assistant and downloadable reports. Analytical outputs are calculated from the active dataset rather than populated with hard-coded dashboard metrics.
+
+Built for retail analysts, business owners and students exploring real-world data analytics workflows.
+
+## Explore the live application
+
+No local installation is required to access the hosted interface.
+
+1. Open [Retail Analytics Cloud](https://retail-analytics-cloud.vercel.app/) and select **Explore as Guest**, or create a private account.
+2. Download the [sample retail sales CSV](https://raw.githubusercontent.com/saigawandi8055-dot/retail-analytics-cloud/main/scripts/sample_retail_sales.csv) or prepare your own CSV or Excel file.
+3. Upload the dataset, review the automatically detected column mappings and inspect its quality score.
+4. Explore the overview dashboard, sales trends, product performance, customer behaviour and regional breakdowns.
+5. Run customer segmentation or sales forecasting when the dataset contains sufficient information.
+6. Ask the analytics assistant a dataset-specific question and generate a downloadable report.
+
+## Core capabilities
+
+| Module | Functionality |
+| --- | --- |
+| Workspace | Guest and registered accounts, dataset library, activity history, notifications and saved analyses |
+| Data ingestion | CSV, XLSX and XLS uploads, file validation, dataset profiling, duplicate-file detection and confidence-scored retail column mapping with manual correction |
+| Data quality | Missing values, duplicate records, invalid types, date issues and outlier detection; quality score, cleaning preview, cleaned-file download and original-data restoration |
+| Business intelligence | Revenue, profit, orders and other available KPIs; interactive sales, product, customer and regional analytics with applicable filters |
+| Customer segmentation | RFM analysis, feature scaling, K-Means clustering, Elbow and Silhouette evaluation, segment profiles and CSV export |
+| Sales forecasting | Daily or monthly time-series analysis, model comparison, historical and projected sales, and evaluation metrics |
+| AI assistant | Natural-language dataset questions, backend-computed statistical context, streaming responses, provider fallback and explicitly labelled offline demo mode |
+| Reports and exports | Executive PDF reports, multi-sheet Excel workbooks, sanitized CSV exports and report history |
+
+## Analytics workflow
+
+```mermaid
+flowchart LR
+    A["CSV / Excel"] --> B["Validate & profile"]
+    B --> C["Map retail fields"]
+    C --> D["Assess & clean data"]
+    D --> E["Active dataset"]
+    E --> F["BI dashboards"]
+    E --> G["RFM segmentation"]
+    E --> H["Sales forecasting"]
+    E --> I["AI assistant"]
+    F --> J["Reports & exports"]
+    G --> J
+    H --> J
 ```
+
+### Business intelligence
+
+The overview dashboard brings together available business indicators and sales trends. Dedicated analytics modules support exploration by product, customer and region. KPI availability depends on the columns supplied and mapped in the active dataset.
+
+### Customer segmentation
+
+Customers are grouped using **Recency, Frequency and Monetary value (RFM)**.
+
+- **Recency:** Time since a customer's most recent purchase.
+- **Frequency:** Order count, or transaction frequency when an order identifier is unavailable.
+- **Monetary value:** Total customer sales.
+
+The service standardizes RFM features using StandardScaler, evaluates K-Means cluster counts using inertia and Silhouette scores, and produces segment-level summaries. The recommended number of clusters is selected using Silhouette evaluation. Segment labels such as Champions and At Risk are derived from cluster profiles.
+
+### Sales forecasting
+
+The forecasting service aggregates historical sales into daily or monthly time series and evaluates available models using chronological rather than randomly shuffled data splits.
+
+| Model | Method |
+| --- | --- |
+| Moving-average baseline | Benchmark based on recent observed sales |
+| Holt exponential smoothing | Trend-based statistical forecasting with Statsmodels |
+| XGBoost regressor | Gradient-boosted regression using lag and calendar features |
+
+Models are evaluated using MAE, RMSE and MAPE (where defined). The available model with the lowest reported RMSE is selected for future forecasts. Forecast horizons depend on historical data coverage.
+
+The XGBoost holdout evaluation uses observed lagged values, while future predictions are recursive. Forecasts are estimates, not guaranteed business outcomes.
+
+### AI analytics assistant
+
+The assistant uses configurable, server-side AI providers: **Google Gemini** as the default primary provider, **Groq** as the secondary provider and **OpenAI** as an optional provider.
+
+Dataset questions are supplied with computed statistical context. If live providers are unavailable, supported dataset questions can use deterministic analytical results instead. General-purpose AI responses require a configured and available provider.
+
+Offline Demo Mode is explicitly labelled: dataset calculations use the local analytical engine, while general-purpose examples are prepared demonstrations rather than live AI-generated responses.
+
+## Dataset requirements
+
+A sample CSV and dataset generator are included in [scripts/](scripts/).
+
+| Feature | Mapped fields / minimum data |
+| --- | --- |
+| Sales analysis | Sales/revenue; order date for time-based trends |
+| Product analytics | Product name or identifier, category and sales as available |
+| Customer segmentation | Customer ID or name, order date, sales and at least six valid customers |
+| Sales forecasting | Order date, sales and at least 12 time periods at the selected granularity |
+| Profit and regional analysis | Profit and geographic fields where applicable |
+
+Default limits are configurable:
+
+| Workspace | File size | Rows per dataset | Datasets |
+| --- | ---: | ---: | ---: |
+| Guest | 10 MB | 100,000 | 3 |
+| Registered | 50 MB | 500,000 | 20 |
+
+Guest sessions have a default 24-hour expiry. For public demonstrations, use the included sample or non-sensitive data.
+
+## System architecture
+
+```mermaid
+flowchart TD
+    U["User / Browser"] --> F["Next.js frontend"]
+    F -->|REST API / JWT| B["FastAPI backend"]
+    B --> D["Ingestion & quality"]
+    B --> A["Pandas / NumPy analytics"]
+    B --> M["Scikit-learn / Statsmodels / XGBoost"]
+    B --> R["Report generation"]
+    B --> L["AI provider integration"]
+    B --> DB["SQLite or PostgreSQL"]
+    B --> S["Local or Supabase storage"]
+```
+
+The frontend handles the workspace UI and visualizations. The backend handles authentication, workspace-scoped datasets, data processing, ML execution, AI provider requests and report generation. Database metadata and uploaded files are managed separately.
+
+### Technology stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | Next.js 15, React 19, TypeScript, Tailwind CSS, Recharts, Lucide |
+| Backend | Python, FastAPI, Pydantic, SQLAlchemy |
+| Data processing | Pandas, NumPy, OpenPyXL, xlrd |
+| Machine learning | Scikit-learn, Statsmodels, XGBoost |
+| Persistence | SQLite (local), PostgreSQL and Supabase storage configuration (cloud) |
+| Authentication | JWT-based sessions, password hashing and workspace-scoped access |
+| AI integration | Gemini, Groq, OpenAI, HTTPX, Server-Sent Events |
+| Reporting | ReportLab, OpenPyXL, CSV |
+| Deployment and CI | Vercel frontend, Render backend configuration, Docker, GitHub Actions, pytest |
+
+## Repository structure
+
+```text
 retail-analytics-cloud/
-├── frontend/       # Next.js App Router, TypeScript, Tailwind CSS, Recharts, Lucide
-├── backend/        # FastAPI, Pydantic, Pandas, Scikit-learn, Statsmodels, XGBoost
-├── database/       # PostgreSQL / Supabase SQL migrations & RLS policies
-├── docs/           # Architecture, Database ER, Progress, Decisions, Traceability
-├── scripts/        # Sample dataset generator & utility scripts
-├── tests/          # End-to-end & integration test suites
-└── .github/        # GitHub Actions CI workflows
+├── frontend/                  # Next.js UI and API client
+│   └── src/
+│       ├── app/               # Workspace, BI, ML and reporting pages
+│       ├── components/        # Shared navigation and UI
+│       └── lib/               # API and session utilities
+├── backend/
+│   ├── app/
+│   │   ├── api/               # REST API routes
+│   │   ├── core/              # Configuration, database and security
+│   │   ├── models/            # Database models
+│   │   └── services/          # Ingestion, analytics, ML, AI and reporting
+│   ├── tests/                 # Backend service and API tests
+│   ├── Dockerfile
+│   └── requirements.txt
+├── database/migrations/       # PostgreSQL schema and access policies
+├── docs/                      # Technical documentation
+├── scripts/                   # Sample data and generator
+├── .github/workflows/         # Continuous integration
+├── .env.example
+└── render.yaml
 ```
 
-## Quick Start (Local Development)
+## Developer setup
 
-### Backend (FastAPI)
-```powershell
+This section is for contributors who want to run the source code locally. The hosted application is available independently at the link above.
+
+**Prerequisites:** Python 3.12, Node.js 22 and npm (matching the CI environment).
+
+```bash
+git clone https://github.com/saigawandi8055-dot/retail-analytics-cloud.git
+cd retail-analytics-cloud
+```
+
+### Backend
+
+```bash
 cd backend
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+python -m venv .venv
 ```
-Run backend tests:
-```powershell
-cd backend
-.\.venv\Scripts\python.exe -m pytest -v
-```
-> **Windows Note:** If Windows Smart App Control / Application Control blocks `.pyd` C-extensions (`pandas`, `sqlalchemy`), run the backend via WSL2 or Docker instead:
-> ```bash
-> docker build -t retail-analytics-api ./backend
-> docker run -p 8000:8000 retail-analytics-api
-> ```
 
-### Frontend (Next.js)
-```powershell
+Activate the virtual environment:
+
+- Windows PowerShell: `.\.venv\Scripts\Activate.ps1`
+- macOS/Linux: `source .venv/bin/activate`
+
+```bash
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+The API uses SQLite and local file storage by default. Interactive API documentation is available under `/docs` on the running backend.
+
+### Frontend
+
+In a separate terminal, from the repository root:
+
+```bash
 cd frontend
+npm ci
 npm run dev
 ```
-Production build & start:
-```powershell
+
+Open the local URL printed by Next.js. To connect to a different API instance, set `NEXT_PUBLIC_API_URL` in `frontend/.env.local`.
+
+### Environment and deployment
+
+See [environment configuration](.env.example) and the [deployment guide](docs/DEPLOYMENT.md) for cloud setup. Configure database URLs, allowed origins, storage and server-side secrets for the target environment. Live AI provider keys are optional for core dataset analytics; never commit secret keys or private datasets.
+
+## Testing and continuous integration
+
+The repository includes tests for API health, the guest upload-to-report workflow, CSV sanitization, workspace isolation, assistant context, provider fallback, streaming and usage limits.
+
+With backend dependencies installed:
+
+```bash
+cd backend
+python -m pytest -v
+```
+
+To validate the frontend production build:
+
+```bash
 cd frontend
+npm ci
 npm run build
-npm run start
 ```
 
-Open `http://localhost:3000`.
+The [GitHub Actions workflow](.github/workflows/ci.yml) is configured to run backend tests and the frontend build on pushes and pull requests targeting main.
 
-## AI Assistant Configuration (`backend/.env`)
+## Documentation
 
-The AI Assistant uses a **provider-independent architecture** with **Google Gemini** as the primary provider, **Groq** as the automatic secondary fallback, and **OpenAI** as an optional provider. When the primary provider reaches its quota/rate limit, times out, or returns an error, the backend automatically falls back to the next configured provider. All API keys remain strictly on the backend.
+- [System architecture](docs/ARCHITECTURE.md)
+- [Database design](docs/DATABASE.md)
+- [Deployment guide](docs/DEPLOYMENT.md)
+- [Technical decisions](docs/DECISIONS.md)
+- [Requirements traceability](docs/TRACEABILITY.md)
 
-Add to `backend/.env`:
-```env
-AI_PRIMARY_PROVIDER=gemini
-AI_SECONDARY_PROVIDER=groq
-AI_TIMEOUT_SECONDS=25
-GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-3.5-flash-lite
-GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=llama-3.3-70b-versatile
-# Optional third provider:
-OPENAI_API_KEY=
-OPENAI_MODEL=gpt-4o-mini
-AI_GUEST_MAX_MESSAGES_PER_HOUR=30
-AI_REGISTERED_MAX_MESSAGES_PER_HOUR=200
-```
+## Author
 
-### How to Test the AI Assistant
-1. Start the backend (`uvicorn app.main:app --reload --port 8000`) and frontend (`npm run dev`).
-2. Open `http://localhost:3000/assistant`.
-3. Verify the status badge shows `Available: gemini (gemini-3.5-flash-lite)` (or `Fallback Active`, `Unavailable`, `Unconfigured` depending on configuration/network).
-4. Ask a general question (e.g., *"What is data analytics?"* or *"Write a Python program to sort a list"*); responses stream live over SSE (`POST /api/assistant/chat/stream`) using pooled HTTP connections with bounded retries on transient network errors.
-5. Upload `scripts/sample_retail_sales.csv`, then ask a dataset question (e.g., *"What is the total revenue?"*).
-6. **Offline Demo Mode**: Toggle **Offline Demo** in the AI Assistant header (or click **Use Offline Demo Mode** if live providers are unreachable) to use prepared general/coding demos and real local dataset calculations, clearly labeled `OFFLINE DEMO MODE`, with **Retry Live AI** to return to live mode.
+Developed by **Sai Gawandi**.
 
-### Development Free-Tier vs. Production API Costs
-- **Development Free Tier**: Gemini AI Studio and Groq free tiers impose strict requests-per-minute (RPM), tokens-per-minute (TPM), and daily request (RPD) caps. When a free-tier quota is reached, the backend automatically falls back to the secondary provider.
-- **Production Paid Tier**: For multi-user production deployments, upgrade to pay-as-you-go billing on Google AI Studio / Vertex AI and Groq (billed per input/output million tokens) and tune `AI_GUEST_MAX_MESSAGES_PER_HOUR` / `AI_REGISTERED_MAX_MESSAGES_PER_HOUR` to control spend.
+[GitHub](https://github.com/saigawandi8055-dot) · [Explore Retail Analytics Cloud](https://retail-analytics-cloud.vercel.app/)
