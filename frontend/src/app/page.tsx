@@ -1,3 +1,4 @@
+import RetailPreview from "@/lib/RetailPreview";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -51,7 +52,7 @@ export default function LandingPage() {
       <main className="flex-1">
         {/* Hero */}
         <section className="bg-white border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 text-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 text-center">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#E9EEF6] text-[#172554] mb-6">
               Cloud Retail Intelligence & Predictive Analytics
             </span>
@@ -63,6 +64,9 @@ export default function LandingPage() {
               forecast future revenue, and generate executive reports in a secure cloud workspace.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="#preview" className="rounded-lg bg-[#172554] px-6 py-3 font-semibold text-white hover:bg-[#40577F]">
+                Try interactive sample
+              </a>
               <Link
                 href="/workspace"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#168C83] text-white font-semibold hover:bg-[#12736b] transition-colors"
@@ -79,6 +83,8 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+
+        <RetailPreview />
 
         {/* Capabilities Grid */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
