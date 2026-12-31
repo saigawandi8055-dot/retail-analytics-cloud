@@ -20,6 +20,7 @@ export default function WorkspaceHomePage() {
   const [me, setMe] = useState<any>(null);
   const [datasets, setDatasets] = useState<any[]>([]);
   const [reports, setReports] = useState<any[]>([]);
+  const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export default function WorkspaceHomePage() {
         setDatasets(ds);
         setReports(rep);
       } catch {
-        // ignore
+        setFailed(true);
       } finally {
         setLoading(false);
       }
@@ -44,6 +45,11 @@ export default function WorkspaceHomePage() {
 
   return (
     <AppShell>
+      {(loading || failed || !datasets.length) && <div role="status" className="mb-5 rounded-xl border border-slate-200 p-4 text-sm text-[#172554]">
+        {loading ? "Connecting to your workspace. First visits can take a minute or two. " : failed ? "Workspace failed to load. " : "No sales file handy? "}
+        {failed && <button onClick={()=>window.location.reload()} className="mr-3 underline">Retry</button>}
+        <Link href="/#preview" className="font-semibold underline">Explore the instant sample</Link>
+      </div>}
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
