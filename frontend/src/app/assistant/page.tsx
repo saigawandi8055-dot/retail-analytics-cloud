@@ -16,10 +16,8 @@ import {
 } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import {
-  API_BASE,
+  authorizedRequest,
   apiFetch,
-  clearStoredSession,
-  ensureGuestOrUserSession,
 } from "@/lib/api";
 
 const GENERAL_PROMPTS = [
@@ -122,10 +120,12 @@ export default function AIAssistantPage() {
   } | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
+  const [connectionFailed, setConnectionFailed] = useState(false);
   const refreshStatus = (force = false) => {
     apiFetch(`/api/assistant/status${force ? "?force=true" : ""}`)
-      .then(setAiStatus)
-      .catch(() =>
+      .then(status => { setConnectionFailed(false); setAiStatus(status); })
+      .catch(() => {
+        setConnectionFailed(true);
         setAiStatus({
           overall_status: "unavailable",
           general_ai_available: false,
@@ -133,8 +133,8 @@ export default function AIAssistantPage() {
           active_model: null,
           primary_provider: null,
           configured_providers: [],
-        })
-      );
+        });
+      });
   };
 
   const loadConversations = () => {
@@ -149,7 +149,10 @@ export default function AIAssistantPage() {
     refreshStatus();
     loadConversations();
 
-    const handler = (e: any) => setDatasetId(e.detail);
+    const handler = (e: any) => {
+      setDatasetId(e.detail);
+      startNewChat();
+    };
     window.addEventListener("rac-dataset-changed", handler);
     return () => window.removeEventListener("rac-dataset-changed", handler);
   }, []);
@@ -157,6 +160,16 @@ export default function AIAssistantPage() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
+
+  useEffect(() => {
+    if (!aiStatus || aiStatus.general_ai_available || loading) return;
+    const timer = window.setTimeout(() => {
+      if (!document.hidden) refreshStatus();
+    }, 60000);
+    const resume = () => { if (!document.hidden) refreshStatus(); };
+    document.addEventListener("visibilitychange", resume);
+    return () => { clearTimeout(timer); document.removeEventListener("visibilitychange", resume); };
+  }, [aiStatus, loading]);
 
   const startNewChat = () => {
     setConversationId(null);
@@ -225,29 +238,17 @@ export default function AIAssistantPage() {
     let streamedIndex: number | null = null;
 
     try {
-      let token = await ensureGuestOrUserSession();
-      const makeRequest = (authToken: string) =>
-        fetch(`${API_BASE}/api/assistant/chat/stream`, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${authToken}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            dataset_id: datasetId || null,
-            question: trimmed,
-            conversation_id: conversationId,
-            demo_mode: useDemo,
-          }),
-        });
-
-      let res = await makeRequest(token);
-      if (res.status === 401 && localStorage.getItem("rac_is_guest") === "1") {
-        clearStoredSession();
-        token = await ensureGuestOrUserSession();
-        res = await makeRequest(token);
-      }
-
+      const res = await authorizedRequest("/api/assistant/chat/stream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          dataset_id: datasetId || null,
+          question: trimmed,
+          conversation_id: conversationId,
+          demo_mode: useDemo,
+        }),
+      });
+      let completed = false;
       if (!res.ok || !res.body) {
         const err = await res.json().catch(() => ({ detail: res.statusText }));
         throw new Error(err.detail || "Failed to reach AI Assistant.");
@@ -312,6 +313,7 @@ export default function AIAssistantPage() {
             continue;
           }
 
+          if (eventName === "error") throw new Error(data.message || "Response interrupted. Please retry.");
           if (eventName === "status" && data.message) {
             setStatusLabel(data.message);
           } else if (eventName === "meta") {
@@ -327,6 +329,7 @@ export default function AIAssistantPage() {
             accumulatedText += data.text;
             ensureAssistantBubble();
           } else if (eventName === "done") {
+            completed = true;
             setConversationId(data.conversation_id);
             ensureAssistantBubble({
               mode: data.mode,
@@ -345,6 +348,7 @@ export default function AIAssistantPage() {
         }
       }
 
+      if (!completed || !accumulatedText.trim()) throw new Error("The answer was interrupted. Please retry.");
       refreshStatus();
       loadConversations();
     } catch (err: any) {
@@ -365,7 +369,8 @@ export default function AIAssistantPage() {
         </span>
       );
     }
-    if (!aiStatus) return null;
+    if (!aiStatus) return <span className="text-xs text-slate-600">Connecting to workspace…</span>;
+    if (connectionFailed) return <span role="status" className="text-xs text-amber-800">Connection interrupted · Retry with refresh</span>;
     const st = aiStatus.overall_status;
     if (st === "available") {
       return (
@@ -496,6 +501,23 @@ export default function AIAssistantPage() {
           </div>
         )}
 
+        <div className="flex flex-wrap items-center gap-3 text-sm text-[#40577F]">
+          <a className="underline" href="/#preview">Explore the instant sample</a>
+          {!aiStatus && <span>The cloud service may take a minute or two to start.</span>}
+          {datasetId && <button className="rounded-lg border px-3 py-2 text-[#172554]" disabled={loading} onClick={async () => {
+            setLoading(true);
+            setStatusLabel("Calculating from sales records…");
+            setErrorBanner("");
+            try {
+              const {kpis, row_count} = await apiFetch(`/api/analytics/${datasetId}/overview`);
+              const amount = (n:number|null) => n == null ? "Not mapped" : n.toLocaleString("en-US",{maximumFractionDigits:2});
+              const content = [`**Dataset snapshot · ${row_count} rows**`, `Revenue: ${amount(kpis.total_revenue)}`, `Profit: ${amount(kpis.total_profit)}`, `Orders: ${amount(kpis.total_orders)}`, `Customers: ${amount(kpis.total_customers)}`, "Calculated directly from the active dataset. No AI request was used."].join("\n");
+              setMessages(prev => [...prev,{role:"assistant",content}]);
+            } catch {
+              setErrorBanner("Could not load the active dataset. Check your workspace or open the instant sample.");
+            } finally { setLoading(false); }
+          }}>Calculate store totals without AI</button>}
+        </div>
         {errorBanner && (
           <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-sm text-rose-700 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -535,8 +557,7 @@ export default function AIAssistantPage() {
               <div className="text-center py-8 space-y-5">
                 <Bot className="w-10 h-10 text-[#168C83] mx-auto" />
                 <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  Ask any general question (coding, math, writing, business strategy, concepts) or
-                  ask about your uploaded retail dataset.
+                  {datasetId ? "Ask about this dataset or choose a calculation below." : "Upload sales data to ask about your store, or try the interactive sample."}
                 </p>
 
                 <div className="space-y-3">
